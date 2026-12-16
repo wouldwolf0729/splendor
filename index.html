@@ -117,6 +117,50 @@ details.rules li{margin:6px 0;line-height:1.55}
 .modal .row .btn{flex:1}
 .rank-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);margin:8px 0;text-align:left}
 .rank-row.win{border:2px solid #f6d365;background:rgba(246,211,101,.14)}
+/* ---- gem coins & photo-style cards ---- */
+.supply-pile:disabled,.own-token:disabled,.noble:disabled{opacity:1}
+.token-coin{position:relative;display:inline-flex;line-height:0}
+.count-badge{position:absolute;top:-7px;right:-11px;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:#141834;border:2px solid #f6d365;color:#ffe9a8;font-size:.95rem;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1;box-shadow:0 3px 8px rgba(0,0,0,.5);z-index:2}
+.supply-pile,.own-token{padding:12px 14px 9px;border-radius:18px}
+.supply-pile .tname,.own-token .tname{margin-top:7px;font-size:.92rem}
+.own-token .discard-tag{color:#ff8fa3;font-size:.82rem;font-weight:900}
+.mini-item .token-coin{margin:-2px 0}
+.devcard{display:block;padding:0;min-height:0;aspect-ratio:3/4.15;overflow:hidden;border-radius:12px;border:2px solid rgba(255,255,255,.55);background:#2a2140;box-shadow:0 5px 14px rgba(0,0,0,.4)}
+.devcard .card-scene{position:absolute;inset:0;line-height:0}
+.devcard .card-scene svg{width:100%;height:100%;display:block}
+.devcard .card-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,251,238,.82) 0,rgba(255,251,238,.55) 17%,rgba(255,251,238,0) 30%),linear-gradient(0deg,rgba(20,12,8,.38),rgba(20,12,8,0) 34%)}
+.devcard .card-top{position:absolute;top:4px;left:8px;right:6px;display:flex;justify-content:space-between;align-items:flex-start;z-index:2}
+.devcard .pts{font-size:2rem;font-weight:900;color:#fff;line-height:1;text-shadow:0 1px 0 rgba(90,60,20,.65),0 2px 7px rgba(0,0,0,.55);min-width:1ch}
+.devcard .pts.zero{color:rgba(255,255,255,.0);text-shadow:none}
+.devcard .bonus-gem{display:inline-flex;line-height:0;padding:2px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 72%);filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.devcard .cost-stack{position:absolute;left:6px;bottom:6px;display:flex;flex-direction:column;gap:4px;z-index:2}
+.cost-badge{position:relative;width:35px;height:35px;border-radius:50%;border:2px solid rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.12rem;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.cost-badge .cb-gem{position:absolute;right:-7px;bottom:-6px;line-height:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.cost-badge.lack{box-shadow:0 0 0 3px #ff5c7a,0 3px 8px rgba(0,0,0,.5)}
+.cost-badge.free{width:auto;height:28px;border-radius:999px;padding:0 10px;font-size:.85rem;background:rgba(20,24,52,.85)}
+.devcard .tier-tag{position:absolute;right:6px;bottom:6px;z-index:2;background:rgba(15,12,28,.72);border:1px solid rgba(255,233,168,.65);color:#ffe9a8;border-radius:999px;padding:2px 8px;font-size:.72rem;font-weight:900;letter-spacing:1px}
+.devcard.affordable{box-shadow:0 0 0 3px #8fe3b0,0 6px 16px rgba(0,0,0,.45)}
+.devcard.selected{box-shadow:0 0 0 3px #f6d365,0 6px 16px rgba(0,0,0,.45)}
+.devcard.empty{display:flex;aspect-ratio:3/4.15}
+.nobles{gap:10px}
+.noble{position:relative;width:172px;aspect-ratio:4/3;padding:0;overflow:hidden;border-radius:12px;border:2px solid rgba(212,175,55,.8);background:#3d2c63;box-shadow:0 5px 14px rgba(0,0,0,.4)}
+.noble .card-scene{position:absolute;inset:0;line-height:0}
+.noble .card-scene svg{width:100%;height:100%;display:block}
+.noble .noble-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,12,34,.55),rgba(18,12,34,0) 55%),linear-gradient(0deg,rgba(18,12,34,.45),rgba(18,12,34,0) 45%)}
+.noble .pts{position:absolute;top:4px;left:9px;z-index:2;font-size:2rem;font-weight:900;color:#fff;line-height:1;text-shadow:0 2px 7px rgba(0,0,0,.7)}
+.noble .req-stack{position:absolute;left:7px;bottom:7px;z-index:2;display:flex;flex-direction:column;gap:4px}
+.noble .req-row{display:flex;align-items:center;gap:5px}
+.noble .req-badge{position:relative;width:30px;height:30px;border-radius:8px;border:2px solid rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.02rem;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.noble .req-badge .cb-gem{position:absolute;right:-7px;bottom:-6px;line-height:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.noble .req-badge.met{box-shadow:0 0 0 2px #8fe3b0,0 3px 8px rgba(0,0,0,.5)}
+.noble .req-prog{background:rgba(15,12,28,.78);color:#f3ecd9;border-radius:999px;padding:1px 7px;font-size:.76rem;font-weight:900}
+.noble .req-prog.met{color:#8fe3b0}
+.noble .noble-tag{position:absolute;right:7px;bottom:7px;z-index:2;background:rgba(15,12,28,.72);border:1px solid rgba(212,175,55,.7);color:#ffe9a8;border-radius:999px;padding:2px 9px;font-size:.78rem;font-weight:900}
+.noble.pickable{box-shadow:0 0 0 3px #f6d365,0 6px 16px rgba(0,0,0,.45)}
+.noble .req-stack.req3{gap:3px}
+.noble .req-stack.req3 .req-badge{width:24px;height:24px;font-size:.88rem}
+.noble .req-stack.req3 .req-prog{font-size:.7rem;padding:0 6px}
+.reserved-row .devcard{width:132px}
 @media (max-width:980px){
 .table-grid{grid-template-columns:1fr}
 .players{flex-direction:row;flex-wrap:wrap}
@@ -148,6 +192,26 @@ details.rules li{margin:6px 0;line-height:1.55}
 .own-token{min-width:60px;padding:7px 8px}
 .reserved-row .devcard{width:calc(33.333% - 7px);min-width:100px}
 }
+@media (max-width:640px){
+.devcard{min-height:0;padding:0;border-radius:9px}
+.devcard .pts{font-size:1.35rem}
+.devcard .bonus-gem svg{width:23px;height:23px}
+.devcard .card-top{top:3px;left:5px;right:3px}
+.devcard .cost-stack{left:4px;bottom:4px;gap:3px}
+.cost-badge{width:24px;height:24px;font-size:.88rem;border-width:1.5px}
+.devcard .cost-stack{gap:2px}
+.noble .req-stack.req3 .req-badge{width:21px;height:21px;font-size:.8rem}
+.cost-badge .cb-gem{right:-5px;bottom:-5px}
+.cost-badge .cb-gem svg{width:13px;height:13px}
+.devcard .tier-tag{right:4px;bottom:4px;padding:1px 5px;font-size:.6rem}
+.noble{width:calc(50% - 5px);min-width:138px}
+.noble .pts{font-size:1.5rem}
+.noble .req-badge{width:25px;height:25px;font-size:.9rem}
+.noble .req-badge .cb-gem svg{width:12px;height:12px}
+.supply-pile .token-coin svg,.own-token .token-coin svg{width:46px;height:46px}
+.count-badge{min-width:23px;height:23px;font-size:.85rem;right:-8px}
+.reserved-row .devcard{width:calc(33.333% - 7px);min-width:96px}
+}
 </style>
 </head>
 <body>
@@ -169,19 +233,62 @@ function makeCode(){var ch="ABCDEFGHJKMNPQRSTUVWXYZ23456789",s="";for(var i=0;i<
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function emptyTokens(){return{w:0,b:0,g:0,r:0,k:0,gold:0};}
 function tokenTotal(t){return t.w+t.b+t.g+t.r+t.k+t.gold;}
-function gemSVG(color,size){
-size=size||26;
-if(color==="gold")return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#e8b93c" stroke="#fff3c4" stroke-width="2.5"/><circle cx="20" cy="20" r="11.5" fill="none" stroke="#a87b14" stroke-width="2"/><path d="M20 12 L23 17.5 L28.5 18 L24.5 22 L25.5 27.5 L20 24.5 L14.5 27.5 L15.5 22 L11.5 18 L17 17.5 Z" fill="#a87b14"/></svg>';
-var c=COLOR_HEX[color];
-var dark={w:"#9aa7c2",b:"#1c4a94",g:"#0c7a4a",r:"#9c2233",k:"#171b2a"}[color];
-var light={w:"#ffffff",b:"#7db1f2",g:"#6fe3ae",r:"#ff8fa3",k:"#7c84a3"}[color];
-return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 40 40" aria-hidden="true">'
-+'<polygon points="20,36 5,15 12,5 28,5 35,15" fill="'+c+'" stroke="rgba(255,255,255,.85)" stroke-width="1.6"/>'
-+'<polygon points="12,5 20,15 5,15" fill="'+light+'" opacity=".85"/>'
-+'<polygon points="28,5 35,15 20,15" fill="'+dark+'" opacity=".8"/>'
-+'<polygon points="5,15 20,15 20,36" fill="'+dark+'" opacity=".45"/>'
-+'<polygon points="12,5 28,5 20,15" fill="'+light+'" opacity=".55"/></svg>';
+var GEM_PAL={
+w:{main:"#dbe4f2",dark:"#8a97ad",light:"#ffffff",edge:"#5d6b82",ring:"#c7cfdd",badge:"#eef1f7",badgeText:"#33405a"},
+b:{main:"#1e4fd0",dark:"#0f2f7d",light:"#6f9bff",edge:"#0a2566",ring:"#2456c8",badge:"#2456c8",badgeText:"#fff"},
+g:{main:"#0da35e",dark:"#046c3c",light:"#5eeaa5",edge:"#03502c",ring:"#0d9a5c",badge:"#0d9a5c",badgeText:"#fff"},
+r:{main:"#c8102e",dark:"#7a0a1e",light:"#ff6b81",edge:"#5e0716",ring:"#c8102e",badge:"#c8102e",badgeText:"#fff"},
+k:{main:"#33261f",dark:"#120d0b",light:"#7a5f4c",edge:"#0d0a08",ring:"#241d1a",badge:"#2e2622",badgeText:"#fff"},
+gold:{main:"#e8a812",dark:"#9a6503",light:"#ffd95e",edge:"#7a4e02",ring:"#e0a90f",badge:"#d99a12",badgeText:"#fff"}};
+function gemShape(color){
+var p=GEM_PAL[color]||GEM_PAL.w;
+if(color==="gold")return '<polygon points="12,9 28,10 31,27 27,32 11,30 9,14" fill="'+p.main+'" stroke="'+p.edge+'" stroke-width="1.5" stroke-linejoin="round"/>'
++'<polygon points="14,13 25,13.5 27,25 15,27 12.5,18" fill="'+p.light+'" opacity=".55"/>'
++'<path d="M12,9 L19.5,19.5 L31,27 M19.5,19.5 L11,30 M19.5,19.5 L28,10" fill="none" stroke="'+p.dark+'" stroke-width="1.1" opacity=".55"/>'
++'<path d="M15,12 l1.2,2.6 L18.8,16 l-2.6,1.2 L15,19.8 l-1.2-2.6 L11.2,16 l2.6-1.4 Z" fill="#fff" opacity=".9"/>';
+if(color==="r")return '<path d="M14,8.5 H26 Q32,8.5 32,14.5 V25.5 Q32,31.5 26,31.5 H14 Q8,31.5 8,25.5 V14.5 Q8,8.5 14,8.5 Z" fill="'+p.main+'" stroke="'+p.edge+'" stroke-width="1.5"/>'
++'<polygon points="14,13.5 26,13.5 28.5,20 26,26.5 14,26.5 11.5,20" fill="'+p.light+'" opacity=".5" stroke="rgba(255,255,255,.75)" stroke-width="1"/>'
++'<polygon points="14,8.5 26,8.5 26,13.5 14,13.5" fill="#fff" opacity=".28"/>'
++'<polygon points="8,25.5 11.5,20 14,26.5 14,31.5 9,30" fill="'+p.dark+'" opacity=".55"/>'
++'<ellipse cx="15" cy="14" rx="4.5" ry="2.2" fill="#fff" opacity=".75" transform="rotate(-24 15 14)"/>';
+if(color==="w")return '<polygon points="7,19 33,19 20,34" fill="#b9c6da" stroke="'+p.edge+'" stroke-width="1.5" stroke-linejoin="round"/>'
++'<polygon points="7,19 14,19 20,34" fill="#8fa2bd"/>'
++'<polygon points="26,19 33,19 20,34" fill="#e8eef7"/>'
++'<polygon points="14,19 26,19 20,34" fill="#d3ddee"/>'
++'<polygon points="11,11.5 29,11.5 33,19 7,19" fill="#f4f7fc" stroke="'+p.edge+'" stroke-width="1.5" stroke-linejoin="round"/>'
++'<polygon points="15,11.5 25,11.5 28,19 12,19" fill="#ffffff" stroke="#aebbd2" stroke-width="1"/>'
++'<path d="M11,11.5 L12,19 M29,11.5 L28,19 M7,19 H33" stroke="#aebbd2" stroke-width="1" fill="none"/>'
++'<path d="M14,8 l.9,2 2,.9 -2,.9 -.9,2 -.9-2 -2-.9 2-.9 Z" fill="#fff"/>';
+if(color==="b")return '<ellipse cx="20" cy="20" rx="9.5" ry="12.5" fill="'+p.main+'" stroke="'+p.edge+'" stroke-width="1.5"/>'
++'<ellipse cx="20" cy="25.5" rx="7.5" ry="6" fill="'+p.dark+'" opacity=".45"/>'
++'<ellipse cx="17" cy="16" rx="5" ry="8" fill="'+p.light+'" opacity=".55"/>'
++'<ellipse cx="16.3" cy="14.3" rx="2.8" ry="5" fill="#fff" opacity=".85" transform="rotate(-18 16.3 14.3)"/>';
+if(color==="g")return '<polygon points="11,12.5 29,12.5 33,16.5 33,23.5 29,27.5 11,27.5 7,23.5 7,16.5" fill="'+p.main+'" stroke="'+p.edge+'" stroke-width="1.5" stroke-linejoin="round"/>'
++'<polygon points="12.5,15.5 27.5,15.5 30,18 30,22 27.5,24.5 12.5,24.5 10,22 10,18" fill="'+p.light+'" opacity=".5" stroke="rgba(255,255,255,.8)" stroke-width="1"/>'
++'<path d="M11,12.5 L12.5,15.5 M29,12.5 L27.5,15.5 M11,27.5 L12.5,24.5 M29,27.5 L27.5,24.5 M10,20 H30" stroke="'+p.dark+'" stroke-width="1" opacity=".5" fill="none"/>'
++'<polygon points="11,12.5 29,12.5 27.5,15.5 12.5,15.5" fill="#fff" opacity=".3"/>';
+/* k: rectangular onyx */
+return '<rect x="7.5" y="13" width="25" height="14" rx="2.5" fill="'+p.main+'" stroke="'+p.edge+'" stroke-width="1.5"/>'
++'<rect x="11" y="15.5" width="18" height="9" rx="1.5" fill="#4a382c" opacity=".85" stroke="rgba(255,255,255,.35)" stroke-width="1"/>'
++'<polygon points="7.5,13 32.5,13 32.5,16.5 7.5,18" fill="#fff" opacity=".18"/>'
++'<polygon points="13,27 22,13 26,13 17,27" fill="#fff" opacity=".13"/>';
 }
+function bareGemSVG(color,size){
+size=size||26;
+return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 40 40" aria-hidden="true">'+gemShape(color)+'</svg>';
+}
+function coinSVG(color,size){
+size=size||38;
+var p=GEM_PAL[color]||GEM_PAL.w;
+return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 40 40" aria-hidden="true">'
++'<circle cx="20" cy="20" r="18.6" fill="'+p.ring+'" stroke="rgba(0,0,0,.4)" stroke-width="1"/>'
++'<circle cx="20" cy="20" r="17.1" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="3.2 4.2"/>'
++'<circle cx="20" cy="20" r="15.3" fill="#f3e2b8" stroke="#c9a45c" stroke-width="1"/>'
++'<path d="M7,26.5 A15.3 15.3 0 0 0 33,26.5 Q20,31.5 7,26.5 Z" fill="#d9b878" opacity=".5"/>'
++'<ellipse cx="14" cy="10.5" rx="7" ry="3.2" fill="#fff" opacity=".35" transform="rotate(-25 14 10.5)"/>'
++'<g transform="translate(20 20) scale(.84) translate(-20 -20)">'+gemShape(color)+'</g></svg>';
+}
+function gemSVG(color,size){return coinSVG(color,size||26);}
 var TIER_PATTERNS=[
 [[0,[[1,3]]],[0,[[1,2],[2,1]]],[0,[[1,1],[2,1],[3,1],[4,1]]],[0,[[1,2],[2,2]]],[0,[[1,1],[2,2],[3,1]]],[1,[[1,4]]],[0,[[1,3],[2,1]]],[0,[[1,2],[2,1],[3,1]]]],
 [[1,[[1,2],[2,2],[3,1]]],[1,[[1,3],[2,2],[3,2]]],[2,[[1,5]]],[2,[[1,4],[2,2]]],[2,[[1,3],[2,3]]],[3,[[1,6]]]],
@@ -771,7 +878,7 @@ else app.innerHTML=gameHTML(C.view);
 }
 function errHTML(){return C.error?'<div class="err">'+esc(C.error)+'</div>':"";}
 function homeHTML(){
-var gems=COLORS.concat(["gold"]).map(function(c){return gemSVG(c,40);}).join("");
+var gems=COLORS.concat(["gold"]).map(function(c){return coinSVG(c,48);}).join("");
 return '<div class="banner"><div class="gems-row">'+gems+'</div><h1>璀璨寶石</h1>'
 +'<p>文藝復興寶石商人 · 收集寶石、購入發展牌、吸引貴族來訪；有人達 15 分後進入最後一輪，最高分獲勝！（2–4 人）</p></div>'
 +errHTML()
@@ -839,24 +946,75 @@ COLORS.forEach(function(c){need[c]=Math.max(0,(card.cost[c]||0)-me.bonuses[c]);
 detail[c]=Math.max(0,need[c]-me.tokens[c]);lack+=detail[c];});
 return{need:need,detail:detail,lack:lack,afford:lack<=me.tokens.gold};
 }
-function costChipsHTML(v,card){
-var sf=myTurn(v)?clientShortfall(v,card):null;
-var chips=COLORS.filter(function(c){return card.cost[c];}).map(function(c){
-var lack=sf&&sf.detail[c]>0;
-return '<span class="cost-chip'+(lack?" lack":"")+'">'+gemSVG(c,18)+card.cost[c]+'</span>';
-}).join("");
-return chips||'<span class="cost-chip">免費</span>';
+function costBadgeHTML(color,num,lack){
+var pal=GEM_PAL[color];
+return '<span class="cost-badge'+(lack?" lack":"")+'" style="background:'+pal.badge+';color:'+pal.badgeText+'" title="'+COLOR_NAME[color]+' '+num+'">'+num
++'<span class="cb-gem">'+bareGemSVG(color,17)+'</span></span>';
+}
+function cardSceneSVG(card){
+var t=card.tier,v=card.id%3;
+if(t===1){
+var rows="",cols=["#d9b93c","#c9a82e","#b7a832","#8fa63a","#6f9438","#557f36"];
+for(var i=0;i<6;i++){var y=38+i*17,w=100-i*7;
+rows+='<polygon points="0,'+(y+17)+' '+(14+i*4)+','+y+' '+w+','+y+' 100,'+(y+17)+'" fill="'+cols[i]+'"/>'
++'<path d="M'+(14+i*4)+','+y+' H'+w+'" stroke="rgba(70,55,10,.45)" stroke-width="1.6"/>';}
+return '<svg viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
++'<rect width="100" height="140" fill="#e9e4bd"/><circle cx="78" cy="24" r="11" fill="#f6d365" opacity=".8"/>'
++rows
++'<path d="M58,140 C50,112 72,98 60,78 C50,62 66,50 58,38" fill="none" stroke="#f3e2b8" stroke-width="6" opacity=".75"/>'
++'<polygon points="18,128 27,112 36,128" fill="#3f5c2a"/><polygon points="70,118 78,104 86,118" fill="#3f5c2a"/></svg>';
+}
+if(t===2&&v===1){
+return '<svg viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
++'<rect width="100" height="140" fill="#f2b879"/><circle cx="76" cy="34" r="15" fill="#ffe3a3"/>'
++'<rect y="96" width="100" height="44" fill="#7a4a3a"/>'
++'<path d="M0,104 Q16,98 32,104 T64,104 T100,104 V140 H0 Z" fill="#4a5f7d"/>'
++'<polygon points="50,30 50,92 82,92" fill="#f6e7c8"/><polygon points="46,42 46,92 22,92" fill="#e8cfa0"/>'
++'<rect x="48" y="26" width="3.5" height="70" fill="#5a3a26"/>'
++'<path d="M18,96 L84,96 L74,112 L30,112 Z" fill="#4a2e20"/>'
++'<path d="M8,122 q8,-5 16,0 M58,128 q8,-5 16,0" stroke="#cfe0f2" stroke-width="2.4" fill="none"/></svg>';
+}
+if(t===2){
+var win="";
+for(var r=0;r<4;r++)for(var c=0;c<3;c++)
+win+='<rect x="'+(12+c*13)+'" y="'+(46+r*20)+'" width="7" height="11" rx="3" fill="#ffe9a8" opacity="'+(0.55+((r+c)%3)*0.18)+'"/>'
++'<rect x="'+(63+c*11)+'" y="'+(56+r*18)+'" width="6" height="10" rx="3" fill="#ffe9a8" opacity="'+(0.5+((r*2+c)%3)*0.2)+'"/>';
+return '<svg viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
++'<rect width="100" height="140" fill="#d9c6a8"/>'
++'<polygon points="4,140 4,38 52,30 52,140" fill="#9a5a40"/>'
++'<polygon points="56,140 56,48 98,40 98,140" fill="#7d4636"/>'
++'<polygon points="0,42 56,32 56,40 0,50" fill="#5e3428"/><polygon points="52,52 100,43 100,51 52,60" fill="#4e2c22"/>'
++win
++'<polygon points="38,140 62,140 56,104 46,104" fill="#cbb491"/>'
++'<circle cx="51" cy="96" r="4" fill="#33261f"/><path d="M45,112 q6,-12 12,0 l2,12 h-16 Z" fill="#33261f"/></svg>';
+}
+var arch="";
+for(var r2=0;r2<3;r2++)for(var c2=0;c2<4;c2++)
+arch+='<path d="M'+(10+c2*22)+','+(66+r2*24)+' v-13 a6,7 0 0 1 12,0 v13 Z" fill="#ffe9a8" opacity="'+(0.6+((r2+c2)%3)*0.15)+'"/>';
+return '<svg viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
++'<rect width="100" height="140" fill="#c99a76"/>'
++'<rect x="4" y="30" width="92" height="110" fill="#8c4a34"/>'
++'<polygon points="0,34 50,16 100,34" fill="#6e3626"/>'
++'<rect x="4" y="34" width="92" height="7" fill="#a85f40"/>'
++arch
++'<rect x="0" y="128" width="100" height="12" fill="#5e3428"/></svg>';
 }
 function devCardHTML(v,card,opts){
 opts=opts||{};
 var sf=myTurn(v)?clientShortfall(v,card):null;
 var cls="devcard"+(sf&&sf.afford?" affordable":"")+(opts.selected?" selected":"");
 var dots="";for(var i=0;i<card.tier;i++)dots+="●";
-return '<button type="button" class="'+cls+'" style="background:'+CARD_BG[card.bonus]+'" onclick="'+opts.onclick+'" aria-label="'+card.tier+'級'+COLOR_NAME[card.bonus]+'發展牌 '+card.pts+'分">'
-+'<span class="head"><span class="pts">'+(card.pts||"")+'</span>'+gemSVG(card.bonus,30)+'</span>'
-+'<span class="art">'+gemSVG(card.bonus,52)+'</span>'
-+'<span class="tier-dots">'+dots+' '+card.tier+' 級 · '+COLOR_NAME[card.bonus]+'減免</span>'
-+'<span class="cost">'+costChipsHTML(v,card)+'</span></button>';
+var badges=COLORS.filter(function(c){return card.cost[c];}).map(function(c){
+return costBadgeHTML(c,card.cost[c],sf&&sf.detail[c]>0);
+}).join("");
+if(!badges)badges='<span class="cost-badge free">免費</span>';
+var costText=COLORS.filter(function(c){return card.cost[c];}).map(function(c){return COLOR_NAME[c]+card.cost[c];}).join("、")||"免費";
+return '<button type="button" class="'+cls+'" onclick="'+opts.onclick+'" aria-label="'+card.tier+'級'+COLOR_NAME[card.bonus]+'發展牌 '+card.pts+'分，花費'+costText+'">'
++'<span class="card-scene">'+cardSceneSVG(card)+'</span><span class="card-shade"></span>'
++'<span class="card-top"><span class="pts'+(card.pts?"":" zero")+'">'+(card.pts||0)+'</span>'
++'<span class="bonus-gem" title="獎勵：'+COLOR_NAME[card.bonus]+'減免">'+bareGemSVG(card.bonus,34)+'</span></span>'
++'<span class="cost-stack">'+badges+'</span>'
++'<span class="tier-tag">'+dots+' '+card.tier+'級</span></button>';
 }
 function gameHTML(v){
 var me=v.seats[v.me];
@@ -885,10 +1043,10 @@ return html;
 function playersHTML(v){
 return v.seats.map(function(s,i){
 var mini=COLORS.concat(["gold"]).map(function(c){
-return '<span class="mini-item" title="'+COLOR_NAME[c]+'籌碼">'+gemSVG(c,16)+'×'+s.tokens[c]+'</span>';
+return '<span class="mini-item" title="'+COLOR_NAME[c]+'籌碼"><span class="token-coin">'+coinSVG(c,22)+'</span>×'+s.tokens[c]+'</span>';
 }).join("");
 var bonus=COLORS.filter(function(c){return s.bonuses[c]>0;}).map(function(c){
-return '<span class="mini-item" title="'+COLOR_NAME[c]+'減免">'+gemSVG(c,16)+'減'+s.bonuses[c]+'</span>';
+return '<span class="mini-item" title="'+COLOR_NAME[c]+'減免">'+bareGemSVG(c,20)+'減'+s.bonuses[c]+'</span>';
 }).join("");
 var status=s.bot?"機器人":(s.connected?"已連線":"斷線 · 機器人託管");
 return '<div class="player'+(v.phase==="playing"&&v.turn===i?" turn":"")+'">'
@@ -901,6 +1059,24 @@ return '<div class="player'+(v.phase==="playing"&&v.turn===i?" turn":"")+'">'
 +'</div>';
 }).join("");
 }
+function nobleSceneSVG(nb){
+var palettes=[["#5b2a3a","#8c3a4a","#2e1a24"],["#24304f","#3a4a73","#141c30"],["#3d2c1a","#6e4f2a","#241a10"],["#2a4038","#3f6154","#16241f"],["#46305e","#65487f","#281a38"]];
+var pal=palettes[(nb.id-1)%palettes.length],hat=nb.id%3;
+var hatSVG=hat===0?'<path d="M62,34 a17,13 0 0 1 34,0 Z" fill="#1c1410"/><rect x="56" y="32" width="46" height="5" rx="2.5" fill="#1c1410"/>'
+:hat===1?'<path d="M64,38 q15,-20 30,0 l-4,-16 q-11,-8 -22,0 Z" fill="#e8dcc0"/>'
+:'<circle cx="79" cy="24" r="8" fill="#1c1410"/>';
+return '<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
++'<rect width="160" height="120" fill="'+pal[0]+'"/>'
++'<path d="M96,120 V34 a30,30 0 0 1 60,0 V120 Z" fill="'+pal[1]+'" opacity=".75"/>'
++'<path d="M104,120 V42 a22,22 0 0 1 44,0 V120 Z" fill="#e8dcc0" opacity=".22"/>'
++'<rect x="0" y="0" width="34" height="120" fill="'+pal[2]+'" opacity=".55"/>'
++hatSVG
++'<ellipse cx="79" cy="52" rx="15" ry="18" fill="#d9a97e"/>'
++'<path d="M64,48 q15,-14 30,0 q-3,-16 -15,-16 q-12,0 -15,16Z" fill="#2e1f16"/>'
++'<path d="M46,120 q4,-34 33,-36 q29,2 33,36 Z" fill="'+pal[2]+'"/>'
++'<path d="M66,86 l13,14 13,-14 l-5,20 h-16 Z" fill="#f3ecd9"/>'
++'<circle cx="79" cy="104" r="4.5" fill="#d4af37" stroke="#ffe9a8" stroke-width="1.4"/></svg>';
+}
 function centerHTML(v){
 var html='<h3>貴族（達成發展牌顏色數量，+3 分）</h3><div class="nobles">';
 if(!v.noblesAvail.length)html+='<span class="hint">貴族都已被迎走。</span>';
@@ -909,10 +1085,16 @@ var me=v.seats[v.me];
 var eligible=Object.keys(nb.req).every(function(c){return me.bonuses[c]>=nb.req[c];});
 var pickable=myTurn(v)&&v.subphase==="noble"&&eligible;
 var req=Object.keys(nb.req).map(function(c){
-return '<span class="cost-chip'+(me.bonuses[c]>=nb.req[c]?"":" lack")+'">'+gemSVG(c,18)+me.bonuses[c]+'/'+nb.req[c]+'</span>';
+var met=me.bonuses[c]>=nb.req[c],pal=GEM_PAL[c];
+return '<span class="req-row"><span class="req-badge'+(met?" met":"")+'" style="background:'+pal.badge+';color:'+pal.badgeText+'" title="'+COLOR_NAME[c]+'發展牌需 '+nb.req[c]+' 張">'+nb.req[c]
++'<span class="cb-gem">'+bareGemSVG(c,15)+'</span></span>'
++'<span class="req-prog'+(met?" met":"")+'">'+me.bonuses[c]+'/'+nb.req[c]+(met?" ✓":"")+'</span></span>';
 }).join("");
-return '<button type="button" class="noble'+(pickable?" pickable":"")+'" '+(pickable?'onclick="uiPickNoble('+i+')"':"disabled")+'>'
-+'<span class="pts">3</span> <span style="font-weight:800">貴族</span><span class="req">'+req+'</span></button>';
+var reqText=Object.keys(nb.req).map(function(c){return COLOR_NAME[c]+nb.req[c];}).join("、");
+return '<button type="button" class="noble'+(pickable?" pickable":"")+'" '+(pickable?'onclick="uiPickNoble('+i+')"':"disabled")+' aria-label="貴族 3分，需求'+reqText+'">'
++'<span class="card-scene">'+nobleSceneSVG(nb)+'</span><span class="noble-shade"></span>'
++'<span class="pts">3</span><span class="req-stack'+(Object.keys(nb.req).length>2?" req3":"")+'">'+req+'</span>'
++'<span class="noble-tag">貴族</span></button>';
 }).join("")+'</div>';
 for(var tier=2;tier>=0;tier--){
 html+='<h3>'+(tier+1)+' 級發展牌</h3><div class="tier-row">';
@@ -932,7 +1114,7 @@ html+=COLORS.concat(["gold"]).map(function(c){
 var sel=C.sel.colors.indexOf(c)>=0;
 var clickable=myTurn(v)&&v.subphase==="action"&&c!=="gold"&&(C.sel.mode==="take3"||C.sel.mode==="take2")&&v.supply[c]>0;
 return '<button type="button" class="supply-pile'+(sel?" selected":"")+'" '+(clickable?'onclick="uiPickSupply(\''+c+'\')"':"disabled")+'>'
-+gemSVG(c,38)+'<span>'+COLOR_NAME[c]+'</span><span class="cnt">× '+v.supply[c]+'</span></button>';
++'<span class="token-coin">'+coinSVG(c,54)+'<span class="count-badge">'+v.supply[c]+'</span></span><span class="tname">'+COLOR_NAME[c]+'</span></button>';
 }).join("")+'</div>';
 if(myTurn(v)&&v.subphase==="action"&&C.sel.mode==="take2")
 html+='<p class="hint">拿 2 枚同色：該色供應至少 4 枚才可拿。</p>';
@@ -1018,7 +1200,7 @@ var picked=C.sel.discard[c]||0;
 var bonusLine=c!=="gold"?'<span class="bonus-line">減免 '+me.bonuses[c]+'</span>':'<span class="bonus-line">萬用</span>';
 return '<button type="button" class="own-token'+(picked?" selected":"")+'" '
 +(discardMode&&me.tokens[c]>0?'onclick="uiPickDiscard(\''+c+'\')"':"disabled")+'>'
-+gemSVG(c,38)+'<span>'+COLOR_NAME[c]+'</span><span class="cnt">× '+me.tokens[c]+(picked?"（退 "+picked+"）":"")+'</span>'+bonusLine+'</button>';
++'<span class="token-coin">'+coinSVG(c,54)+'<span class="count-badge">'+me.tokens[c]+'</span></span><span class="tname">'+COLOR_NAME[c]+'</span>'+(picked?'<span class="discard-tag">退 '+picked+'</span>':"")+bonusLine+'</button>';
 }).join("");
 html+='</div>';
 html+='<div style="margin-top:12px;font-weight:900">你的保留牌（'+me.reservedCount+' / 3，只有你看得到）</div>';
@@ -1029,7 +1211,7 @@ return devCardHTML(v,card,{selected:sel,onclick:"uiPickCard('reserved',0,"+idx+"
 }).join("")+'</div>';
 }else html+='<p class="hint">尚無保留牌。保留發展牌可同時拿 1 枚黃金。</p>';
 var boughtSummary=COLORS.filter(function(c){return me.bonuses[c]>0;}).map(function(c){
-return '<span class="mini-item">'+gemSVG(c,16)+COLOR_NAME[c]+'減免 ×'+me.bonuses[c]+'</span>';
+return '<span class="mini-item">'+bareGemSVG(c,20)+COLOR_NAME[c]+'減免 ×'+me.bonuses[c]+'</span>';
 }).join(" ");
 html+='<div style="margin-top:10px" class="hint">已買發展牌摘要：'+(boughtSummary||"尚未購入")+'</div></div>';
 return html;
