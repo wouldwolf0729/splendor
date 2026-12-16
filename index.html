@@ -210,6 +210,34 @@ details.rules li{margin:6px 0;line-height:1.55}
 .bought-modal-cards figure{margin:0;width:118px}
 .bought-modal-cards .devcard{width:118px;cursor:default}
 .bought-modal-cards figcaption{margin-top:5px;font-size:.85rem;font-weight:800;color:#e8dcc0}
+/* ---- left player rows: mini bought stacks ---- */
+.p-bought{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:8px}
+.p-stack{display:block;width:100%;background:none;border:none;padding:0;color:#f3ecd9;text-align:center;min-width:0;font:inherit}
+.p-stack-head{display:flex;align-items:center;justify-content:center;gap:2px;font-weight:900;font-size:.8rem;line-height:1.2;color:#e8dcc0;white-space:nowrap}
+.p-stack-head.none{color:#8f8ab5}
+.p-stack-head.none svg{opacity:.45}
+.p-pile{display:block;margin-top:3px}
+.p-pile .bought-strip{height:22px;margin-top:-6px;border-radius:6px;border-width:1.5px}
+.p-pile .bought-strip:first-child{margin-top:0}
+.p-pile .bought-strip:last-child{height:30px}
+.p-pile.many .bought-strip{height:19px;margin-top:-5px}
+.p-pile.many .bought-strip:first-child{margin-top:0}
+.p-pile.many .bought-strip:last-child{height:26px}
+.p-pile.lots .bought-strip{height:16px;margin-top:-4px}
+.p-pile.lots .bought-strip:first-child{margin-top:0}
+.p-pile.lots .bought-strip:last-child{height:23px}
+.p-pile .bought-strip .strip-top{top:0;left:4px;right:2px}
+.p-pile .bought-strip .pts{font-size:.88rem}
+.p-pile.many .bought-strip .pts{font-size:.8rem}
+.p-pile.lots .bought-strip .pts{font-size:.74rem}
+.p-pile .bought-strip .bonus-gem svg{width:15px}
+.p-pile.many .bought-strip .bonus-gem svg{width:13px}
+.p-pile.lots .bought-strip .bonus-gem svg{width:12px}
+.p-pile .bought-strip .strip-tier{font-size:.55rem;bottom:1px;letter-spacing:1px}
+.p-empty{height:30px;border-radius:6px;border:1.5px dashed rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;color:#8f8ab5;font-size:.78rem;font-weight:800}
+.p-empty svg{opacity:.35}
+button.p-stack:hover .p-pile,button.p-stack:focus-visible .p-pile{filter:brightness(1.14)}
+button.p-stack .p-stack-head{color:#ffe9a8}
 @media (max-width:980px){
 .table-grid{grid-template-columns:1fr}
 .players{flex-direction:row;flex-wrap:wrap}
@@ -260,6 +288,11 @@ details.rules li{margin:6px 0;line-height:1.55}
 .bought-empty{height:52px}
 .noble-mini{width:76px}
 .bought-modal-cards figure,.bought-modal-cards .devcard{width:96px}
+.p-bought{gap:4px}
+.p-stack-head{font-size:.72rem}
+.p-stack-head svg{width:13px;height:13px}
+.p-pile .bought-strip .pts{font-size:.8rem}
+.p-pile .bought-strip .bonus-gem svg{width:12px}
 }
 </style>
 </head>
@@ -879,7 +912,7 @@ C.error="連線失敗，請檢查網路後再試一次。";cleanupPeer();render(
 function startSolo(){
 var name=clampName(C.form.name)||"你";
 cleanupPeer();
-C.error="";C.isHost=true;C.solo=true;C.code="SOLO";C.screen="room";resetSel();
+C.error="";C.isHost=true;C.solo=true;C.code="SOLO";C.screen="room";C.boughtOpen=null;resetSel();
 hostInit("SOLO",true,name);
 H.settings.total=C.form.soloTotal;H.settings.botFill=true;H.settings.diff=C.form.soloDiff;
 startGame();
@@ -1104,9 +1137,6 @@ return v.seats.map(function(s,i){
 var mini=COLORS.concat(["gold"]).map(function(c){
 return '<span class="mini-item" title="'+COLOR_NAME[c]+'籌碼"><span class="token-coin">'+coinSVG(c,22)+'</span>×'+s.tokens[c]+'</span>';
 }).join("");
-var bonus=COLORS.filter(function(c){return s.bonuses[c]>0;}).map(function(c){
-return '<span class="mini-item" title="'+COLOR_NAME[c]+'減免">'+bareGemSVG(c,20)+'減'+s.bonuses[c]+'</span>';
-}).join("");
 var status=s.bot?"機器人":(s.connected?"已連線":"斷線 · 機器人託管");
 return '<div class="player'+(v.phase==="playing"&&v.turn===i?" turn":"")+'">'
 +'<div class="top"><div class="avatar" style="background:'+AVATAR_BG[i%4]+'">'+esc(s.name.charAt(0))+'</div>'
@@ -1114,9 +1144,35 @@ return '<div class="player'+(v.phase==="playing"&&v.turn===i?" turn":"")+'">'
 +'<div class="sub">'+status+' · 保留 '+s.reservedCount+' 張 · 貴族 '+s.nobles.length+' 位</div></div>'
 +'<span class="pill" style="margin-left:auto">'+s.score+' 分 | '+s.boughtCount+' 牌</span></div>'
 +'<div class="mini">'+mini+'</div>'
-+(bonus?'<div class="mini">'+bonus+'</div>':"")
++playerBoughtHTML(s,i)
 +'</div>';
 }).join("");
+}
+function playerBoughtHTML(s,seatIdx){
+var html='<div class="p-bought" aria-label="'+esc(s.name)+'已買的發展牌">';
+html+=COLORS.map(function(color){
+var cards=boughtByColor(s,color);
+var head='<span class="p-stack-head'+(cards.length?"":" none")+'">'+bareGemSVG(color,16)+'×'+cards.length+'</span>';
+if(!cards.length)
+return '<div class="p-stack" title="'+COLOR_NAME[color]+'發展牌 0 張">'+head
++'<span class="p-pile"><span class="p-empty">'+bareGemSVG(color,16)+'</span></span></div>';
+var ptsSum=cards.reduce(function(a,c){return a+c.pts;},0);
+var pileCls="bought-pile p-pile"+(cards.length>8?" lots":cards.length>5?" many":"");
+var strips=cards.map(function(card,i){
+var dots="";for(var d=0;d<card.tier;d++)dots+="●";
+return '<span class="bought-strip" style="display:block;z-index:'+(i+1)+'" title="'+card.tier+'級 '+card.pts+'分">'
++'<span class="card-scene">'+cardSceneSVG(card)+'</span><span class="strip-shade"></span>'
++'<span class="strip-top"><span class="pts'+(card.pts?"":" zero")+'">'+card.pts+'</span>'
++'<span class="bonus-gem">'+bareGemSVG(card.bonus,15)+'</span></span>'
++(i===cards.length-1?'<span class="strip-tier">'+dots+' '+card.tier+'級</span>':"")
++'</span>';
+}).join("");
+return '<button type="button" class="p-stack" onclick="uiOpenBought(\''+color+'\','+seatIdx+')" '
++'title="看'+esc(s.name)+'的'+COLOR_NAME[color]+'發展牌（減免 '+cards.length+'）" '
++'aria-label="展開'+esc(s.name)+'的'+COLOR_NAME[color]+'發展牌，共 '+cards.length+' 張，合計 '+ptsSum+' 分">'
++head+'<span class="'+pileCls+'">'+strips+'</span></button>';
+}).join("");
+return html+'</div>';
 }
 function nobleSceneSVG(nb){
 var palettes=[["#5b2a3a","#8c3a4a","#2e1a24"],["#24304f","#3a4a73","#141c30"],["#3d2c1a","#6e4f2a","#241a10"],["#2a4038","#3f6154","#16241f"],["#46305e","#65487f","#281a38"]];
@@ -1269,7 +1325,7 @@ var sel=C.sel.card&&C.sel.card.from==="reserved"&&C.sel.card.idx===idx;
 return devCardHTML(v,card,{selected:sel,onclick:"uiPickCard('reserved',0,"+idx+")"});
 }).join("")+'</div>';
 }else html+='<p class="hint">尚無保留牌。保留發展牌可同時拿 1 枚黃金。</p>';
-html+=boughtStacksHTML(v,me)+'</div>'+boughtModalHTML(v,me);
+html+=boughtStacksHTML(v,me)+'</div>'+boughtModalHTML(v);
 return html;
 }
 function boughtByColor(me,color){
@@ -1319,14 +1375,18 @@ if(!me.boughtCount)
 html+='<p class="hint">尚未購入發展牌，買到的牌會依獎勵顏色疊在這裡，露出每張的分數與種類。</p>';
 return html;
 }
-function boughtModalHTML(v,me){
-var color=C.boughtOpen;
-if(!color)return "";
-var cards=boughtByColor(me,color);
+function boughtModalHTML(v){
+var open=C.boughtOpen;
+if(!open||!open.color)return "";
+var seat=v.seats[open.seat];
+if(!seat)return "";
+var color=open.color;
+var cards=boughtByColor(seat,color);
 if(!cards.length)return "";
 var ptsSum=cards.reduce(function(a,c){return a+c.pts;},0);
+var who=open.seat===v.me?"你的":esc(seat.name)+" 的";
 return '<div class="modal-bg" onclick="uiCloseBought()"><div class="modal bought-modal" onclick="event.stopPropagation()">'
-+'<h2>'+COLOR_NAME[color]+'發展牌 ×'+cards.length+'</h2>'
++'<h2>'+who+COLOR_NAME[color]+'發展牌 ×'+cards.length+'</h2>'
 +'<p class="hint">減免 '+cards.length+' · 這疊合計 '+ptsSum+' 分</p>'
 +'<div class="bought-modal-cards">'
 +cards.map(function(card){
@@ -1335,7 +1395,7 @@ return '<figure>'+devCardHTML(v,card,{static:true})
 }).join("")
 +'</div><div class="row"><button class="btn primary" onclick="uiCloseBought()">關閉</button></div></div></div>';
 }
-function uiOpenBought(color){C.boughtOpen=color;render();}
+function uiOpenBought(color,seat){C.boughtOpen={color:color,seat:(seat==null&&C.view?C.view.me:seat)};render();}
 function uiCloseBought(){C.boughtOpen=null;render();}
 function overHTML(v){
 var rows=(v.ranking||[]).map(function(r,i){
