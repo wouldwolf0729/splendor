@@ -1,11 +1,18 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>璀璨寶石</title>
+<script>
+(function(){var t="light";try{var q=new URLSearchParams(location.search).get("theme");
+if(q==="light"||q==="dark"){t=q;try{localStorage.setItem("bg-theme",t);localStorage.setItem("board-games-theme",t);}catch(e){}}
+else{var v=null;try{v=localStorage.getItem("bg-theme")||localStorage.getItem("board-games-theme");}catch(e){}
+if(v==="dark"||v==="light")t=v;}}catch(e){}
+document.documentElement.setAttribute("data-theme",t);})();
+</script>
 <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
 <style>
 *{box-sizing:border-box}
@@ -336,6 +343,111 @@ button.p-stack .p-stack-head{color:#ffe9a8}
 .player.me .name-line{color:#ffe95e}
 .player.turn .score-pill{box-shadow:0 0 0 2px #ffe95e}
 .statusbar .hint{display:block;margin-top:2px}
+
+/* ===== 主題：淺色白底黑字 / 深色黑底白字（與總站同步） ===== */
+:root{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+.final-tag{color:#ff8fa3}
+:root[data-theme="light"] .final-tag{color:#b00030}
+:root[data-theme="light"] body{background:#ffffff;color:#141414}
+:root[data-theme="light"] .card-panel,:root[data-theme="light"] .center,:root[data-theme="light"] .ownbar,:root[data-theme="light"] .modal{background:#ffffff;color:#141414;border-color:#c9a227;box-shadow:0 6px 22px rgba(0,0,0,.14)}
+:root[data-theme="light"] .banner{background:#ffffff;color:#141414;border-color:#c9a227;box-shadow:0 8px 26px rgba(0,0,0,.12)}
+:root[data-theme="light"] .banner h1{color:#141414;text-shadow:none}
+:root[data-theme="light"] .banner p,:root[data-theme="light"] .hint,:root[data-theme="light"] .field label,:root[data-theme="light"] .statusbar .desc,:root[data-theme="light"] .player .status-line,:root[data-theme="light"] .player .sub,:root[data-theme="light"] .notready-tag{color:#222222}
+:root[data-theme="light"] .home-grid h2,:root[data-theme="light"] .code-big,:root[data-theme="light"] .countdown,:root[data-theme="light"] .center h3,:root[data-theme="light"] .modal h2,:root[data-theme="light"] .note-box label,:root[data-theme="light"] .nobles-owned .no-head{color:#141414}
+:root[data-theme="light"] .btn{background:#ffffff;color:#141414;border-color:#555555}
+:root[data-theme="light"] .btn.primary,:root[data-theme="light"] .btn.gold{background:linear-gradient(180deg,#ffe9a8,#e8c766);color:#241a00;border-color:#8a6d00}
+:root[data-theme="light"] .btn.danger{background:#ffe3e8;color:#8a0f2b;border-color:#c0506a}
+:root[data-theme="light"] .btn.ghost{background:#f2f2f2;color:#141414}
+:root[data-theme="light"] .seg button{background:#ffffff;color:#141414;border-color:#8a6d00}
+:root[data-theme="light"] .seg button.on{background:linear-gradient(180deg,#f6d365,#d4af37);color:#241a00}
+:root[data-theme="light"] .field input,:root[data-theme="light"] .note-box textarea{background:#ffffff;color:#141414;border-color:#8a6d00}
+:root[data-theme="light"] .field input::placeholder,:root[data-theme="light"] .note-box textarea::placeholder{color:#555555}
+:root[data-theme="light"] .err{background:#ffe3e8;color:#8a0f2b;border-color:#c0506a}
+:root[data-theme="light"] .seat-row,:root[data-theme="light"] .rank-row{background:#f7f7f7;color:#141414;border-color:#cccccc}
+:root[data-theme="light"] .rank-row.win{background:#fff3c4;border-color:#b8860b}
+:root[data-theme="light"] .pill{background:#ffffff;color:#141414;border-color:#8a6d00}
+:root[data-theme="light"] .ready-tag{color:#0b6b34}
+:root[data-theme="light"] .statusbar{background:#ffffff;color:#141414;border-color:#c9a227}
+:root[data-theme="light"] .statusbar .roundbox{background:#f0ead2;color:#141414}
+:root[data-theme="light"] .statusbar .roundbox .n,:root[data-theme="light"] .statusbar .phase{color:#141414}
+:root[data-theme="light"] .player{background:#ffffff;color:#141414;border:2px solid #d8d8d8}
+:root[data-theme="light"] .player.turn{background:#fff8dc;border-color:#b8860b;box-shadow:0 0 0 2px rgba(184,134,11,.35),0 6px 18px rgba(0,0,0,.14)}
+:root[data-theme="light"] .player .name-line{color:#141414}
+:root[data-theme="light"] .player.me .name-line{color:#7a5200}
+:root[data-theme="light"] .player .score-pill{background:#141414;color:#ffffff;border-color:#141414}
+:root[data-theme="light"] .mini-item{background:#eeeeee;color:#141414}
+:root[data-theme="light"] .deckpile{background:#ffffff;color:#141414;border-color:#8a6d00}
+:root[data-theme="light"] .deckpile .dots{color:#8a6d00}
+:root[data-theme="light"] .devcard.empty{background:#f2f2f2;color:#333333;border-color:#999999}
+:root[data-theme="light"] .supply-pile,:root[data-theme="light"] .own-token{background:#ffffff;color:#141414;border-color:#999999}
+:root[data-theme="light"] .own-token .bonus-line,:root[data-theme="light"] .bought-head .sub,:root[data-theme="light"] .nobles-owned .no-head .sub{color:#0b6b34}
+:root[data-theme="light"] .own-token .discard-tag{color:#b00030}
+:root[data-theme="light"] .act-btn{background:#fff8dc;color:#141414;border-color:#b8860b}
+:root[data-theme="light"] .act-btn small{color:#333333}
+:root[data-theme="light"] .act-btn.confirm{background:linear-gradient(180deg,#ffe95e,#f5c518);color:#241a00}
+:root[data-theme="light"] .act-btn.cancel{background:#ffffff;color:#141414;border-color:#555555}
+:root[data-theme="light"] .detail,:root[data-theme="light"] .note-box{background:#ffffff;color:#141414;border:1px solid #c9a227}
+:root[data-theme="light"] .logbox{background:#f7f7f7;color:#141414;border:1px solid #dddddd}
+:root[data-theme="light"] .top-actions button{background:#ffffff;color:#141414;border-color:#555555;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+:root[data-theme="light"] .top-actions button.danger{background:#ffe3e8;color:#8a0f2b;border-color:#c0506a}
+:root[data-theme="light"] .mini-copy{background:#ffffff;color:#141414;border-color:#8a6d00}
+:root[data-theme="light"] .kick-btn{background:#ffe3e8;color:#8a0f2b}
+:root[data-theme="light"] .toast{background:#141414;color:#ffffff;border-color:#141414}
+:root[data-theme="light"] .bought-stack,:root[data-theme="light"] .p-stack{color:#141414}
+:root[data-theme="light"] .bought-head .sub.none,:root[data-theme="light"] .bought-empty,:root[data-theme="light"] .p-stack-head.none,:root[data-theme="light"] .p-empty{color:#444444}
+:root[data-theme="light"] .bought-empty,:root[data-theme="light"] .p-empty{border-color:#999999}
+:root[data-theme="light"] .p-stack-head{color:#141414}
+:root[data-theme="light"] button.p-stack .p-stack-head,:root[data-theme="light"] .bought-stack:not(:disabled) .bought-head{color:#6b4e00}
+:root[data-theme="light"] .bought-modal-cards figcaption{color:#222222}
+:root[data-theme="light"] .count-badge{background:#141414;color:#ffffff;border-color:#b8860b}
+/* 深色：確保小字也是淺字 */
+:root[data-theme="dark"] .bought-head .sub.none,:root[data-theme="dark"] .bought-empty,:root[data-theme="dark"] .p-empty{color:#d8d2ee}
+:root[data-theme="dark"] .devcard.empty{color:#e6e1f5}
+:root[data-theme="dark"] .act-btn small{color:#4a3a10}
+/* ===== 防遮擋與舒適版面（電腦／手機直式／橫式） ===== */
+.wrap{padding-top:6px}
+.room-spacer{height:46px}
+.top-actions{flex-wrap:wrap;justify-content:flex-end;max-width:96vw}
+.toast{pointer-events:none}
+.modal-bg{padding:58px 14px 18px;overflow:auto;align-items:flex-start}
+.modal{margin:auto;max-height:calc(100dvh - 84px);overflow:auto}
+.player .name{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.player .name-line,.statusbar .desc,.detail,.logbox,.hint{overflow-wrap:anywhere}
+.table-grid{grid-template-columns:250px minmax(0,1fr) 240px}
+.players,.actions,.center{min-width:0}
+.act-btn>span:last-child{min-width:0;overflow-wrap:anywhere}
+.statusbar .main{flex:1 1 auto}
+.mini-copy{margin-top:4px}
+.note-wrap{margin-top:14px}
+.note-wrap textarea{min-height:84px;font-size:1rem;line-height:1.55}
+img,svg{max-width:100%}
+@media (max-width:1100px) and (orientation:landscape){
+.table-grid{grid-template-columns:205px minmax(0,1fr) 205px;gap:10px}
+.players{flex-direction:column;flex-wrap:nowrap}
+.player{flex:none}
+.actions{flex-direction:column;flex-wrap:nowrap}
+.act-btn{flex:none;padding:10px 14px;font-size:.98rem}
+.tier-row{grid-template-columns:44px repeat(4,minmax(0,1fr));gap:6px}
+.noble{width:calc(33.333% - 7px);min-width:100px}
+.supply-pile,.own-token{min-width:60px;flex:1 1 26%}
+.logbox{max-height:130px}
+}
+@media (max-width:980px) and (orientation:portrait){
+.table-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:420px){
+.tier-row{grid-template-columns:32px repeat(4,minmax(0,1fr));gap:4px}
+.deckpile{font-size:.72rem;padding:6px 1px;overflow-wrap:anywhere}
+.center{padding:9px}
+.statusbar .main{padding:9px 11px}
+.top-actions button{padding:4px 9px;font-size:.78rem}
+}
+
+/* 右上按鈕列：實底置頂列，捲動時文字從列下方經過，不會被按鈕壓住 */
+.room-spacer{display:none}
+.top-actions{position:sticky;top:0;right:auto;z-index:80;justify-content:flex-end;padding:8px 2px 9px;margin:-6px -2px 10px;background:#0d1024;border-bottom:1px solid rgba(212,175,55,.4)}
+:root[data-theme="light"] .top-actions{background:#ffffff;border-bottom:1px solid #e3d9b8}
 </style>
 </head>
 <body>
@@ -1269,12 +1381,23 @@ if(code&&code!=="SOLO")copyText(code,"房間碼已複製："+code);
 function uiCopyInvite(){
 var code=(C.view&&C.view.code)||C.code;
 if(!code||code==="SOLO")return;
-copyText("https://wouldwolf0729.github.io/splendor/?room="+encodeURIComponent(code),"邀請連結已複製，朋友打開會自動帶入房間碼");
+copyText("https://wouldwolf0729.github.io/splendor/?room="+encodeURIComponent(code)+"&theme="+currentTheme(),"邀請連結已複製，朋友打開會自動帶入房間碼");
+}
+function currentTheme(){return document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";}
+function applyTheme(t,save){
+t=(t==="dark")?"dark":"light";
+document.documentElement.setAttribute("data-theme",t);
+if(save){try{localStorage.setItem("bg-theme",t);localStorage.setItem("board-games-theme",t);}catch(e){}}
+}
+function uiToggleTheme(){applyTheme(currentTheme()==="dark"?"light":"dark",true);render();}
+function themeBtnHTML(){
+var dark=currentTheme()==="dark";
+return '<button type="button" class="theme-btn" aria-pressed="'+dark+'" aria-label="切換淺色或深色主題" onclick="uiToggleTheme()">'+(dark?"☀ 淺色主題":"☾ 深色主題")+'</button>';
 }
 function topActionsHTML(v){
 var isHost=v?(v.hostSeat===v.me):C.isHost;
 var showAbort=isHost&&v&&v.phase!=="lobby";
-return '<div class="room-spacer"></div><div class="top-actions">'
+return '<div class="room-spacer"></div><div class="top-actions">'+themeBtnHTML()
 +(showAbort?'<button type="button" class="danger" onclick="uiConfirm(\'abort\')">中止遊戲</button>':"")
 +'<button type="button" onclick="uiConfirm(\'leave\')">離開房間</button></div>';
 }
@@ -1312,15 +1435,19 @@ return '<details class="rules card-panel"><summary>遊戲規則（2–4 人）</
 }
 function render(){
 var app=document.getElementById("app");
+var ae=document.activeElement,focusId=(ae&&ae.id&&(ae.tagName==="TEXTAREA"||ae.tagName==="INPUT"))?ae.id:null;
+var selS=focusId?ae.selectionStart:null,selE=focusId?ae.selectionEnd:null;
 if(C.screen==="home")app.innerHTML=homeHTML()+toastHTML();
 else if(!C.view)app.innerHTML=topActionsHTML(null)+'<div class="card-panel"><h2>連線中…</h2><p class="hint">正在進入房間，請稍候。</p></div>'+toastHTML();
 else if(C.view.phase==="lobby")app.innerHTML=lobbyHTML(C.view)+toastHTML();
 else app.innerHTML=gameHTML(C.view)+toastHTML();
+if(focusId){var el=document.getElementById(focusId);
+if(el){el.focus();try{el.setSelectionRange(selS,selE);}catch(e){}}}
 }
 function errHTML(){return C.error?'<div class="err">'+esc(C.error)+'</div>':"";}
 function homeHTML(){
 var gems=COLORS.concat(["gold"]).map(function(c){return coinSVG(c,48);}).join("");
-return '<div class="banner"><div class="gems-row">'+gems+'</div><h1>璀璨寶石</h1>'
+return '<div class="room-spacer"></div><div class="top-actions">'+themeBtnHTML()+'</div><div class="banner"><div class="gems-row">'+gems+'</div><h1>璀璨寶石</h1>'
 +'<p>文藝復興寶石商人 · 收集寶石、購入發展牌、吸引貴族來訪；有人達 15 分後進入最後一輪，最高分獲勝！（2–4 人）</p></div>'
 +errHTML()
 +'<div class="home-grid">'
@@ -1341,7 +1468,7 @@ return '<div class="banner"><div class="gems-row">'+gems+'</div><h1>璀璨寶石
 }
 function lobbyHTML(v){
 var me=v.seats[v.me];
-var html=topActionsHTML(v)+'<div class="card-panel"><h2 style="color:#ffe9a8;text-align:center">準備房</h2>'
+var html=topActionsHTML(v)+'<div class="card-panel"><h2 style="text-align:center">準備房</h2>'
 +'<div class="code-big">'+(v.solo?"快速單人":esc(v.code))+'</div>'
 +'<p class="hint" style="text-align:center">'+(v.solo?"設定好人數與難度，按準備倒數開局。":"把房間碼或邀請連結給朋友，免帳號加入。房主離線時會由在線真人自動接手，遊戲繼續。")+'</p>'
 +(v.solo?"":'<div class="copy-row"><button type="button" class="btn gold" onclick="uiCopyCode()">複製房間碼</button><button type="button" class="btn" onclick="uiCopyInvite()">複製邀請連結</button></div>')
@@ -1360,7 +1487,7 @@ html+='<p class="hint">設定：'+v.settings.total+' 人 · 機器人補位'+(v.
 html+=v.seats.map(function(s,i){
 return '<div class="seat-row"><div class="avatar" style="background:'+AVATAR_BG[i%4]+'">'+esc(s.name.charAt(0))+'</div>'
 +'<div><div style="font-weight:900">'+esc(s.name)+(i===v.me?"（你）":"")+(i===v.hostSeat?" · 房主":"")+'</div>'
-+'<div class="sub" style="color:#c9c2e8;font-size:.85rem">'+(s.connected?"已連線":"暫離（座位保留）")
++'<div class="sub" style="font-size:.85rem">'+(s.connected?"已連線":"暫離（座位保留）")
 +((C.isHost&&i!==v.me&&!s.connected&&!s.bot)?'<button type="button" class="kick-btn" onclick="uiKick('+i+')">移除</button>':"")
 +'</div></div>'
 +(s.ready?'<span class="ready-tag">已準備 ✓</span>':'<span class="notready-tag">未準備</span>')
@@ -1491,7 +1618,7 @@ var html=topActionsHTML(v)+'<div class="statusbar"><div class="roundbox"><div>�
 +'<div class="main"><span class="phase">'+esc(phaseTitle)+'</span> '
 +'<span class="hint">'+(v.solo?"快速單人測試":("房間 "+esc(v.code)))+' · '+v.seats.length+' 人'
 +(hasBotSeats(v)?' · 機器人難度：'+DIFF_NAME[v.settings.diff]+' · 速度：'+SPEED_NAME[v.settings.speed||"medium"]:' · 全真人對局')
-+(v.finalRound?' · <b style="color:#ff8fa3">最後一輪</b>':"")+'</span>'
++(v.finalRound?' · <b class="final-tag">最後一輪</b>':"")+'</span>'
 +(v.solo?"":'<button type="button" class="mini-copy" onclick="uiCopyCode()">複製房間碼</button><button type="button" class="mini-copy" onclick="uiCopyInvite()">複製邀請連結</button>')
 +'<div class="desc">'+esc(desc)+'</div></div></div>'
 +errHTML()
@@ -1501,6 +1628,7 @@ var html=topActionsHTML(v)+'<div class="statusbar"><div class="roundbox"><div>�
 +centerHTML(v)+'</div>'
 +'<div class="actions">'+actionsHTML(v)+'</div></div>'
 +ownBarHTML(v)
++noteHTML()
 +confirmHTML()
 +(v.phase==="over"?overHTML(v):"");
 return html;
@@ -1645,9 +1773,11 @@ html+='<div class="detail">等待 '+esc(v.seats[v.turn].name)+' 行動…<br><sp
 if(C.info)html+='<div class="detail">'+esc(C.info)+'</div>';
 if(C.sel.card&&!(myTurn(v)&&v.subphase==="action"))html+=cardDetailHTML(v);
 html+='<div class="logbox"><b>牌局紀錄</b><br>'+v.log.slice().reverse().map(esc).join("<br>")+'</div>';
-html+='<div class="note-box"><label for="noteInput">私人筆記（下一局自動清除）</label>'
-+'<textarea id="noteInput" placeholder="記下誰快達標、想搶哪張牌…" oninput="C.note=this.value">'+esc(C.note)+'</textarea></div>';
 return html;
+}
+function noteHTML(){
+return '<div class="note-box note-wrap"><label for="noteInput">私人筆記（只有自己看得到，下一局自動清除）</label>'
++'<textarea id="noteInput" placeholder="在這裡自由打字，記下誰快達標、想搶哪張牌…" oninput="C.note=this.value">'+esc(C.note)+'</textarea></div>';
 }
 function selectedCardObj(v){
 if(!C.sel.card)return null;
@@ -1882,6 +2012,10 @@ if(document.visibilityState==="visible")onResume();
 });
 window.addEventListener("online",onResume);
 window.addEventListener("pageshow",onResume);
+window.addEventListener("storage",function(e){
+if((e.key==="bg-theme"||e.key==="board-games-theme")&&(e.newValue==="light"||e.newValue==="dark")&&e.newValue!==currentTheme()){
+applyTheme(e.newValue,false);render();}
+});
 startHeartbeat();
 render();
 </script>
