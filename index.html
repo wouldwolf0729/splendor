@@ -448,6 +448,32 @@ img,svg{max-width:100%}
 .room-spacer{display:none}
 .top-actions{position:sticky;top:0;right:auto;z-index:80;justify-content:flex-end;padding:8px 2px 9px;margin:-6px -2px 10px;background:#0d1024;border-bottom:1px solid rgba(212,175,55,.4)}
 :root[data-theme="light"] .top-actions{background:#ffffff;border-bottom:1px solid #e3d9b8}
+
+/* ===== 手機名字橫式：名字與狀態永遠橫著讀，不被擠成一字一行 ===== */
+.player .name-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 7px;line-height:1.35;overflow-wrap:normal;word-break:normal}
+.player .p-name{flex:0 1 auto;min-width:0;overflow-wrap:break-word}
+.player .name-tag{flex:0 0 auto;white-space:nowrap;font-size:.82rem;font-weight:800;opacity:.88}
+.player .status-line{display:flex;flex-wrap:wrap;gap:0 6px;line-height:1.45;overflow-wrap:normal}
+.player .status-line>span{white-space:nowrap}
+.player .name{overflow-wrap:break-word}
+.statusbar .desc,.detail,.logbox,.hint{overflow-wrap:break-word}
+.act-btn>span:last-child{overflow-wrap:break-word}
+.seat-row,.rank-row{flex-wrap:wrap}
+.seat-main,.rank-main{flex:1 1 150px;min-width:min(150px,100%)}
+.seat-name,.rank-name{line-height:1.35;overflow-wrap:break-word}
+.ready-tag,.notready-tag{flex:0 0 auto;white-space:nowrap}
+.rank-row .pill{flex:0 0 auto;white-space:nowrap}
+@media (max-width:640px){
+.players{grid-template-columns:repeat(2,minmax(0,1fr))}
+.player .top{gap:8px}
+.player .score-pill{padding:4px 11px;font-size:.95rem}
+.player .name-line{font-size:1rem}
+.seat-row,.rank-row{gap:8px 10px}
+}
+@media (max-width:1100px) and (orientation:landscape){
+.player .name-line{font-size:1rem}
+.player .score-pill{padding:4px 12px}
+}
 </style>
 </head>
 <body>
@@ -1486,7 +1512,7 @@ html+='<p class="hint">設定：'+v.settings.total+' 人 · 機器人補位'+(v.
 }
 html+=v.seats.map(function(s,i){
 return '<div class="seat-row"><div class="avatar" style="background:'+AVATAR_BG[i%4]+'">'+esc(s.name.charAt(0))+'</div>'
-+'<div><div style="font-weight:900">'+esc(s.name)+(i===v.me?"（你）":"")+(i===v.hostSeat?" · 房主":"")+'</div>'
++'<div class="seat-main"><div class="seat-name" style="font-weight:900">'+esc(s.name)+(i===v.me?"（你）":"")+(i===v.hostSeat?" · 房主":"")+'</div>'
 +'<div class="sub" style="font-size:.85rem">'+(s.connected?"已連線":"暫離（座位保留）")
 +((C.isHost&&i!==v.me&&!s.connected&&!s.bot)?'<button type="button" class="kick-btn" onclick="uiKick('+i+')">移除</button>':"")
 +'</div></div>'
@@ -1642,8 +1668,12 @@ var status=s.bot?"機器人":(s.connected?"已連線":"暫離 · 機器人託管
 return '<div class="player'+(v.phase==="playing"&&v.turn===i?" turn":"")+(i===v.me?" me":"")+'">'
 +'<div class="top"><div class="avatar" style="background:'+AVATAR_BG[i%4]+'">'+esc(s.name.charAt(0))+'</div>'
 +'<span class="score-pill">'+s.score+' 分 | '+s.boughtCount+' 牌</span></div>'
-+'<div class="name-line">'+esc(s.name)+(i===v.me?"（你）":"")+(i===v.hostSeat?" · 房主":"")+(v.phase==="playing"&&v.turn===i?" · 行動中":"")+'</div>'
-+'<div class="status-line">'+status+' · 保留 '+s.reservedCount+' 張 · 貴族 '+s.nobles.length+' 位</div>'
++'<div class="name-line"><span class="p-name">'+esc(s.name)+'</span>'
++(i===v.me?'<span class="name-tag">（你）</span>':"")
++(i===v.hostSeat?'<span class="name-tag">· 房主</span>':"")
++(v.phase==="playing"&&v.turn===i?'<span class="name-tag">· 行動中</span>':"")
++'</div>'
++'<div class="status-line"><span>'+status+'</span><span>· 保留 '+s.reservedCount+' 張</span><span>· 貴族 '+s.nobles.length+' 位</span></div>'
 +'<div class="mini">'+mini+'</div>'
 +playerBoughtHTML(s,i)
 +'</div>';
@@ -1905,7 +1935,7 @@ function overHTML(v){
 var rows=(v.ranking||[]).map(function(r,i){
 var win=v.winners.indexOf(r.i)>=0;
 return '<div class="rank-row'+(win?" win":"")+'"><div class="avatar" style="background:'+AVATAR_BG[r.i%4]+'">'+esc(r.name.charAt(0))+'</div>'
-+'<div><b>'+(i+1)+'. '+esc(r.name)+(win?" 👑":"")+'</b><div class="hint">發展牌 '+r.cards+' 張 · 貴族 '+r.nobles+' 位</div></div>'
++'<div class="rank-main"><b class="rank-name">'+(i+1)+'. '+esc(r.name)+(win?" 👑":"")+'</b><div class="hint">發展牌 '+r.cards+' 張 · 貴族 '+r.nobles+' 位</div></div>'
 +'<span class="pill" style="margin-left:auto">'+r.score+' 分</span></div>';
 }).join("");
 return '<div class="modal-bg"><div class="modal"><h2>遊戲結束</h2>'+rows
