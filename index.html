@@ -182,7 +182,7 @@ details.rules li{margin:6px 0;line-height:1.55}
 .bought-head .sub{display:block;width:100%;font-size:.76rem;color:#8fe3b0;font-weight:800}
 .bought-head .sub.none{color:#8f8ab5}
 .bought-pile{margin-top:5px}
-.bought-strip{position:relative;height:37px;border-radius:9px;border:2px solid rgba(255,255,255,.6);overflow:hidden;margin-top:-8px;box-shadow:0 -3px 7px rgba(0,0,0,.45);background:#e8d9b8}
+.bought-strip{position:relative;height:37px;border-radius:9px;border:2px solid rgba(255,255,255,.6);overflow:hidden;margin-top:-2px;box-shadow:0 -3px 7px rgba(0,0,0,.45);background:#e8d9b8}
 .bought-strip:first-child{margin-top:0}
 .bought-strip:last-child{height:62px}
 .bought-pile.many .bought-strip{height:30px}
@@ -224,13 +224,13 @@ details.rules li{margin:6px 0;line-height:1.55}
 .p-stack-head.none{color:#8f8ab5}
 .p-stack-head.none svg{opacity:.45}
 .p-pile{display:block;margin-top:3px}
-.p-pile .bought-strip{height:22px;margin-top:-6px;border-radius:6px;border-width:1.5px}
+.p-pile .bought-strip{height:22px;margin-top:-2px;border-radius:6px;border-width:1.5px}
 .p-pile .bought-strip:first-child{margin-top:0}
 .p-pile .bought-strip:last-child{height:30px}
-.p-pile.many .bought-strip{height:19px;margin-top:-5px}
+.p-pile.many .bought-strip{height:19px;margin-top:-2px}
 .p-pile.many .bought-strip:first-child{margin-top:0}
 .p-pile.many .bought-strip:last-child{height:26px}
-.p-pile.lots .bought-strip{height:16px;margin-top:-4px}
+.p-pile.lots .bought-strip{height:16px;margin-top:-2px}
 .p-pile.lots .bought-strip:first-child{margin-top:0}
 .p-pile.lots .bought-strip:last-child{height:23px}
 .p-pile .bought-strip .strip-top{top:0;left:4px;right:2px}
@@ -2343,5 +2343,59 @@ html[data-theme="dark"] .full-rules-bottom summary{background:#000;color:#fff}
 <p><b>網頁版牌庫組成（假設）：</b>發展牌共 90 張（一級 40、二級 30、三級 20），每色獎勵平均分配：一級多為 0 分低成本、二級 1～3 分、三級 3～5 分高成本。貴族共 10 張，條件為 4＋4 或 3＋3＋3 的發展牌顏色組合。</p>
 <p><b>連線與機器人：</b>朋友輸入房間碼或打開邀請連結即可加入，免帳號。切到背景不會被踢出，回來自動同步；暫離玩家由機器人託管，同名重加入可接回座位；房主離線時最早加入的在線真人自動接手。機器人難度簡單／中等／困難／專家、速度慢／中／快在單人或準備室設定，全真人對局不顯示難度；私人筆記下一局自動清除。</p>
 </details>
+<!-- scroll-preserve-v1: 玩家列/手牌列等捲動位置在重繪後保留，不跳回原位 -->
+<script>
+(function(){
+  if(window.__scrollPreserveV1)return;window.__scrollPreserveV1=1;
+  var store={};
+  function keyOf(el){
+    var base=(el.id?('#'+el.id):'')+'|'+(typeof el.className==='string'?el.className:'');
+    if(!el.id&&!el.className)return null;
+    var all=document.querySelectorAll(el.tagName.toLowerCase()+(el.id?'#'+CSS.escape(el.id):''));
+    var idx=0;for(var i=0;i<all.length;i++){if(all[i]===el){idx=i;break;}}
+    // 同 class 多個元素時用出現順序區分
+    if(!el.id&&el.className){
+      var same=document.getElementsByClassName(el.className.split(' ')[0]);
+      var n=0;for(var j=0;j<same.length;j++){if(same[j]===el){n=j;break;}}
+      return base+'|'+n;
+    }
+    return base+'|'+idx;
+  }
+  function excluded(el){
+    var s=((el.id||'')+' '+(typeof el.className==='string'?el.className:'')).toLowerCase();
+    return /chat|log|message|note|textarea/.test(s)||el.tagName==='TEXTAREA'||el.tagName==='INPUT';
+  }
+  document.addEventListener('scroll',function(e){
+    var el=e.target;
+    if(!el||el===document||el===window||!el.tagName||excluded(el))return;
+    if(el.scrollLeft||el.scrollTop){
+      var k=keyOf(el);if(k)store[k]={l:el.scrollLeft,t:el.scrollTop};
+    }
+  },true);
+  function restore(){
+    if(!Object.keys(store).length)return;
+    var els=document.querySelectorAll('body *');
+    for(var i=0;i<els.length;i++){
+      var el=els[i];
+      if(excluded(el))continue;
+      if(el.scrollWidth<=el.clientWidth&&el.scrollHeight<=el.clientHeight)continue;
+      var k=keyOf(el);if(!k||!store[k])continue;
+      if(Math.abs(el.scrollLeft-store[k].l)>1)el.scrollLeft=store[k].l;
+      if(Math.abs(el.scrollTop-store[k].t)>1)el.scrollTop=store[k].t;
+    }
+  }
+  var pending=false;
+  function schedule(){
+    if(pending)return;pending=true;
+    requestAnimationFrame(function(){pending=false;restore();});
+  }
+  function start(){
+    if(!document.body)return;
+    new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
+  else start();
+})();
+</script>
 </body>
 </html>
