@@ -154,24 +154,24 @@ details.rules li{margin:6px 0;line-height:1.55}
 .devcard.selected{box-shadow:0 0 0 3px #f6d365,0 6px 16px rgba(0,0,0,.45)}
 .devcard.empty{display:flex;aspect-ratio:3/4.15}
 .nobles{gap:10px}
-.noble{position:relative;width:172px;aspect-ratio:4/3;padding:0;overflow:hidden;border-radius:12px;border:2px solid rgba(212,175,55,.8);background:#3d2c63;box-shadow:0 5px 14px rgba(0,0,0,.4);container-type:inline-size}
-.noble .card-scene{position:absolute;inset:0;line-height:0}
-.noble .card-scene svg{width:100%;height:100%;display:block}
-.noble .noble-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,12,34,.55),rgba(18,12,34,0) 55%),linear-gradient(0deg,rgba(18,12,34,.45),rgba(18,12,34,0) 45%)}
-.noble .pts{position:absolute;top:4px;left:9px;z-index:3;font-size:2rem;font-size:clamp(20px,16cqw,2rem);font-weight:900;color:#fff;line-height:1;-webkit-text-stroke:.5px rgba(40,25,10,.6);text-shadow:0 1px 0 rgba(40,25,10,.9),0 2px 8px rgba(0,0,0,.8)}
-.noble .req-stack{position:absolute;left:7px;bottom:7px;z-index:2;display:flex;flex-direction:column;gap:3px;gap:clamp(2px,1.8cqw,3px)}
-.noble .req-row{display:flex;align-items:center;gap:5px}
-.noble .req-badge{position:relative;width:26px;width:clamp(18px,15cqw,26px);height:26px;height:clamp(18px,15cqw,26px);border-radius:8px;border:2px solid rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.95rem;font-size:clamp(11px,8.5cqw,.95rem);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);box-shadow:0 3px 8px rgba(0,0,0,.5)}
-.noble .req-badge .cb-gem{position:absolute;right:-6px;bottom:-5px;line-height:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
-.noble .req-badge .cb-gem svg{width:13px;width:clamp(9px,7.5cqw,13px);height:auto}
+/* 貴族牌：左欄資訊（分數＋需求）與右欄人物完全分區，任何數字都不疊到人物 */
+.noble{display:flex;align-items:stretch;width:172px;aspect-ratio:4/3;padding:0;overflow:hidden;border-radius:12px;border:2px solid rgba(212,175,55,.8);background:#241a38;box-shadow:0 5px 14px rgba(0,0,0,.4);container-type:inline-size;text-align:left}
+.noble-info{flex:0 0 54%;min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:9px;padding:clamp(4px,4.5cqw,9px);background:linear-gradient(165deg,#3a2a58,#211739);border-right:1px solid rgba(212,175,55,.45)}
+.noble-portrait{flex:1 1 auto;min-width:0;position:relative;overflow:hidden;background:#2e1a24}
+.noble-portrait .card-scene{position:absolute;inset:0;line-height:0}
+.noble-portrait .card-scene svg{width:100%;height:100%;display:block}
+.noble .pts-row{display:flex;align-items:center;gap:5px;gap:clamp(3px,2.5cqw,5px);max-width:100%}
+.noble .pts{font-size:1.7rem;font-size:clamp(15px,15cqw,1.7rem);font-weight:900;color:#fff;line-height:1;text-shadow:0 1px 0 rgba(40,25,10,.9),0 2px 8px rgba(0,0,0,.8)}
+.noble .noble-tag{background:rgba(15,12,28,.72);border:1px solid rgba(212,175,55,.7);color:#ffe9a8;border-radius:999px;padding:1px 8px;padding:1px clamp(5px,3.5cqw,8px);font-size:.78rem;font-size:clamp(9px,6.5cqw,.78rem);font-weight:900;white-space:nowrap;line-height:1.5}
+.noble .req-stack{margin-top:auto;display:flex;flex-direction:column;gap:4px;gap:clamp(2px,2.2cqw,4px);max-width:100%}
+.noble .req-row{display:flex;align-items:center;gap:5px;gap:clamp(3px,2.5cqw,5px)}
+.noble .req-badge{position:relative;flex:0 0 auto;width:22px;width:clamp(14px,13cqw,22px);height:22px;height:clamp(14px,13cqw,22px);border-radius:7px;border:2px solid rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.92rem;font-size:clamp(10px,8cqw,.92rem);line-height:1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.noble .req-badge .cb-gem{position:absolute;right:-3px;bottom:-2px;line-height:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.noble .req-badge .cb-gem svg{width:11px;width:clamp(8px,6.5cqw,11px);height:auto}
 .noble .req-badge.met{box-shadow:0 0 0 2px #8fe3b0,0 3px 8px rgba(0,0,0,.5)}
-.noble .req-prog{background:rgba(15,12,28,.78);color:#f3ecd9;border-radius:999px;padding:1px 7px;font-size:.76rem;font-weight:900}
+.noble .req-prog{background:rgba(15,12,28,.78);color:#f3ecd9;border-radius:999px;padding:1px 7px;padding:1px clamp(4px,3cqw,7px);font-size:.76rem;font-size:clamp(9.5px,7cqw,.76rem);font-weight:900;line-height:1.45;white-space:nowrap}
 .noble .req-prog.met{color:#8fe3b0}
-.noble .noble-tag{position:absolute;right:7px;bottom:7px;z-index:2;background:rgba(15,12,28,.72);border:1px solid rgba(212,175,55,.7);color:#ffe9a8;border-radius:999px;padding:2px 9px;font-size:.78rem;font-weight:900}
 .noble.pickable{box-shadow:0 0 0 3px #f6d365,0 6px 16px rgba(0,0,0,.45)}
-.noble .req-stack.req3{gap:2px;gap:clamp(1.5px,1.4cqw,2.5px)}
-.noble .req-stack.req3 .req-badge{width:22px;width:clamp(16px,13cqw,22px);height:22px;height:clamp(16px,13cqw,22px);font-size:.85rem;font-size:clamp(10px,7.5cqw,.85rem)}
-.noble .req-stack.req3 .req-prog{font-size:.7rem;padding:0 6px}
 .reserved-row .devcard{width:132px}
 /* ---- bought cards: colour stacks ---- */
 .bought-layout{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:flex-start;margin-top:10px}
@@ -182,7 +182,7 @@ details.rules li{margin:6px 0;line-height:1.55}
 .bought-head .sub{display:block;width:100%;font-size:.76rem;color:#8fe3b0;font-weight:800}
 .bought-head .sub.none{color:#8f8ab5}
 .bought-pile{margin-top:5px}
-.bought-strip{position:relative;height:37px;border-radius:9px;border:2px solid rgba(255,255,255,.6);overflow:hidden;margin-top:-2px;box-shadow:0 -3px 7px rgba(0,0,0,.45);background:#e8d9b8}
+.bought-strip{position:relative;height:37px;border-radius:9px;border:2px solid rgba(255,255,255,.6);overflow:hidden;margin-top:-8px;box-shadow:0 -3px 7px rgba(0,0,0,.45);background:#e8d9b8}
 .bought-strip:first-child{margin-top:0}
 .bought-strip:last-child{height:62px}
 .bought-pile.many .bought-strip{height:30px}
@@ -206,12 +206,11 @@ details.rules li{margin:6px 0;line-height:1.55}
 .nobles-owned .no-head{font-weight:900;font-size:.9rem;color:#ffe9a8;text-align:center;min-height:2.2em;line-height:1.25}
 .nobles-owned .no-head .sub{display:block;font-size:.76rem;color:#8fe3b0}
 .noble-minis{display:flex;flex-wrap:wrap;gap:8px;margin-top:5px}
-.noble-mini{position:relative;width:88px;aspect-ratio:4/3;border-radius:9px;overflow:hidden;border:2px solid rgba(212,175,55,.8);background:#3d2c63;box-shadow:0 4px 10px rgba(0,0,0,.4)}
-.noble-mini .card-scene{position:absolute;inset:0;line-height:0}
-.noble-mini .card-scene svg{width:100%;height:100%;display:block}
-.noble-mini .pts{position:absolute;top:2px;left:7px;z-index:2;font-size:1.35rem;font-weight:900;color:#fff;line-height:1;text-shadow:0 1px 0 rgba(40,25,10,.9),0 2px 7px rgba(0,0,0,.8)}
-.noble-mini .req-line{position:absolute;left:5px;bottom:4px;z-index:2;display:flex;gap:3px}
-.noble-mini .req-dot{width:19px;height:19px;border-radius:6px;border:1.5px solid rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.noble-mini{display:flex;align-items:stretch;width:88px;aspect-ratio:4/3;border-radius:9px;overflow:hidden;border:2px solid rgba(212,175,55,.8);background:#241a38;box-shadow:0 4px 10px rgba(0,0,0,.4);container-type:inline-size}
+.noble-mini .noble-info{flex-basis:52%;padding:6px;padding:clamp(3px,4cqw,6px)}
+.noble-mini .pts{font-size:1.2rem;font-size:clamp(14px,17cqw,1.2rem);font-weight:900;color:#fff;line-height:1;text-shadow:0 1px 0 rgba(40,25,10,.9),0 2px 7px rgba(0,0,0,.8)}
+.noble-mini .req-line{margin-top:auto;display:flex;flex-wrap:wrap;gap:3px;gap:clamp(2px,2.5cqw,3px)}
+.noble-mini .req-dot{width:16px;width:clamp(13px,17cqw,16px);height:16px;height:clamp(13px,17cqw,16px);border-radius:5px;border:1.5px solid rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-size:clamp(9px,10cqw,.7rem);line-height:1;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .bought-modal{max-width:560px;max-height:88vh;overflow:auto}
 .bought-modal-cards{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px}
 .bought-modal-cards figure{margin:0;width:118px}
@@ -224,13 +223,13 @@ details.rules li{margin:6px 0;line-height:1.55}
 .p-stack-head.none{color:#8f8ab5}
 .p-stack-head.none svg{opacity:.45}
 .p-pile{display:block;margin-top:3px}
-.p-pile .bought-strip{height:22px;margin-top:-2px;border-radius:6px;border-width:1.5px}
+.p-pile .bought-strip{height:22px;margin-top:-6px;border-radius:6px;border-width:1.5px}
 .p-pile .bought-strip:first-child{margin-top:0}
 .p-pile .bought-strip:last-child{height:30px}
-.p-pile.many .bought-strip{height:19px;margin-top:-2px}
+.p-pile.many .bought-strip{height:19px;margin-top:-5px}
 .p-pile.many .bought-strip:first-child{margin-top:0}
 .p-pile.many .bought-strip:last-child{height:26px}
-.p-pile.lots .bought-strip{height:16px;margin-top:-2px}
+.p-pile.lots .bought-strip{height:16px;margin-top:-4px}
 .p-pile.lots .bought-strip:first-child{margin-top:0}
 .p-pile.lots .bought-strip:last-child{height:23px}
 .p-pile .bought-strip .strip-top{top:0;left:4px;right:2px}
@@ -558,17 +557,9 @@ img,svg{max-width:100%}
 .center{padding:7px 6px;border-radius:13px}
 .center h3{font-size:.74rem;margin:7px 0 4px}
 .center h3:first-child{margin-top:0}
-.nobles{gap:4px;flex-wrap:nowrap}
-.noble{flex:1 1 0;width:auto;min-width:0;border-radius:9px}
-.noble .pts{font-size:1.05rem;top:2px;left:6px}
-.noble .req-stack{left:4px;bottom:4px;gap:2px}
-.noble .req-badge{width:14px;height:14px;font-size:.68rem;border-width:1.5px;border-radius:5px}
-.noble .req-badge .cb-gem{right:-4px;bottom:-4px}
-.noble .req-badge .cb-gem svg{width:8px}
-.noble .req-prog{font-size:.58rem;padding:0 4px}
-.noble .noble-tag{display:none}
-.noble .req-stack.req3 .req-badge{width:12px;height:12px;font-size:.62rem}
-.noble .req-stack.req3 .req-prog{font-size:.54rem;padding:0 3px}
+/* 貴族牌手機版：一排三張（夠寬才不擠），左欄數字、右欄人物分區不重疊 */
+.nobles{gap:5px;flex-wrap:wrap}
+.noble{flex:0 1 calc(33.333% - 4px);width:auto;min-width:0;border-radius:10px}
 .tier-row{grid-template-columns:33px repeat(4,minmax(0,1fr));gap:4px;margin-bottom:5px;align-items:start}
 .deckpile{font-size:.64rem;padding:3px 0;border-width:1.5px;border-radius:9px;line-height:1.35;overflow-wrap:anywhere;align-self:stretch;justify-content:center}
 .deckpile .dots{font-size:.58rem;letter-spacing:1px}
@@ -631,50 +622,10 @@ img,svg{max-width:100%}
 .note-box{padding:10px 12px}
 .chat-box{padding:11px 12px}
 }
-/* 貴族牌修正（2026-12-18 使用者截圖）：分數3不被需求徽章擋、0/3進度牌不蓋人物 */
-.noble .pts{top:6px;left:10px;font-size:clamp(18px,13cqw,26px)}
-.noble .req-stack{left:7px;bottom:7px;gap:3px}
-.noble .req-row{gap:4px}
-.noble .req-badge{width:clamp(17px,12.5cqw,22px);height:clamp(17px,12.5cqw,22px);font-size:clamp(10px,7.5cqw,13px)}
-.noble .req-prog{font-size:.68rem;padding:0 5px;line-height:1.35}
-.noble .req-stack.req3{gap:2px}
-.noble .req-stack.req3 .req-badge{width:clamp(16px,11.5cqw,20px);height:clamp(16px,11.5cqw,20px);font-size:clamp(10px,7cqw,12px)}
-.noble .req-stack.req3 .req-prog{font-size:.64rem;padding:0 5px}
-@media (max-width:820px) and (orientation:portrait){
-.noble .pts{top:2px;left:6px;font-size:1.05rem}
-.noble .req-stack{left:4px;bottom:4px;gap:2px}
-.noble .req-badge{width:14px;height:14px;font-size:.68rem}
-.noble .req-prog{font-size:.58rem;padding:0 4px}
-.noble .req-stack.req3 .req-badge{width:12px;height:12px;font-size:.62rem}
-.noble .req-stack.req3 .req-prog{font-size:.54rem;padding:0 3px}
-}
-
-/* 貴族牌徹底改版（2026-12-18）：左資訊欄／右人物區完全分離，任何寬度都不重疊 */
-.noble{background:#241a44}
-.noble .card-scene{left:47%;right:0;top:0;bottom:0;width:auto;height:auto;overflow:hidden}
-.noble .noble-shade{left:0;right:auto;top:0;bottom:0;width:47%;background:linear-gradient(180deg,rgba(24,16,48,.96),rgba(36,26,68,.96));border-right:1px solid rgba(212,175,55,.55)}
-.noble .pts{top:4cqw;left:6cqw;font-size:15cqw;line-height:1}
-.noble .req-stack{left:6cqw;right:auto;top:25cqw;bottom:auto;width:38cqw;gap:2cqw}
-.noble .req-row{gap:2.5cqw}
-.noble .req-badge{width:13cqw;height:13cqw;min-width:0;min-height:0;font-size:8cqw;border-width:1.5px;border-radius:22%}
-.noble .req-badge .cb-gem{right:-2.5cqw;bottom:-2.5cqw}
-.noble .req-badge .cb-gem svg{width:6cqw}
-.noble .req-prog{font-size:7cqw;line-height:1.45;padding:0 2.2cqw;white-space:nowrap}
-.noble .req-stack.req3{gap:1.6cqw}
-.noble .req-stack.req3 .req-badge{width:11.5cqw;height:11.5cqw;font-size:7.2cqw}
-.noble .req-stack.req3 .req-prog{font-size:6.4cqw;padding:0 2cqw}
-.noble .noble-tag{display:none}
-/* 已迎貴族小卡：人物在上、分數與需求在下條，完全分離 */
-.noble-mini{display:grid;grid-template-columns:auto 1fr;grid-template-rows:54px auto;aspect-ratio:auto;background:#241a44}
-.noble-mini .card-scene{position:relative;inset:auto;grid-column:1/-1;grid-row:1;overflow:hidden}
-.noble-mini .card-scene svg{position:absolute;inset:0;width:100%;height:100%}
-.noble-mini .pts{position:static;grid-column:1;grid-row:2;align-self:center;padding:3px 2px 3px 8px;font-size:1.15rem;line-height:1}
-.noble-mini .req-line{position:static;grid-column:2;grid-row:2;align-self:center;justify-content:flex-end;padding:4px 6px 4px 2px;gap:3px;flex-wrap:nowrap}
-.noble-mini .req-dot{width:17px;height:17px;font-size:.68rem;flex:0 0 auto}
-@media (max-width:820px) and (orientation:portrait){
-.nobles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-.noble{flex:none;width:auto;min-width:0;aspect-ratio:5/4;border-radius:10px}
-.noble-mini{width:80px;grid-template-rows:48px auto}
+/* 平板直式寬度夠：貴族一排顯示（每張仍夠寬，數字不擠人物） */
+@media (min-width:561px) and (max-width:820px) and (orientation:portrait){
+.nobles{flex-wrap:nowrap}
+.noble{flex:1 1 0}
 }
 </style>
 </head>
@@ -1679,24 +1630,107 @@ return '<details class="rules card-panel"><summary>遊戲規則（2–4 人）</
 +'<li><b>機器人</b>：難度簡單／中等／困難／專家，速度超慢／慢／中／快（預設中），在單人或準備室設定；全真人對局不顯示機器人難度。私人筆記只給自己看，下一局開始會自動清除。</li>'
 +'</ul></details>';
 }
+/* 捲動位置保留：換人／機器人行動／同步等任何重繪，都不可把畫面切回去。
+   同一畫面重繪時，頁面本身與每個可捲區塊（玩家列、牌局紀錄、聊天室、
+   彈窗、筆記等）都停在使用者滑到的位置；只有換到不同畫面（首頁／準備房／
+   遊戲）才回到最上方。聊天室只有原本貼在底部時，新訊息才跟著捲到底；
+   規則展開狀態也一併保留，避免高度變化把頁面推走。 */
+var lastRenderKey=null;
+function renderKey(){
+if(C.screen==="home")return "home";
+if(!C.view)return "connecting";
+return (C.view.phase==="lobby"?"lobby":"game")+"|"+(C.view.code||"")+"|"+(C.view.solo?"solo":"room");
+}
+function scrollableEls(app){
+var out=[],els=app.querySelectorAll("*"),i,el;
+for(i=0;i<els.length;i++){el=els[i];
+if(el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1)out.push(el);}
+return out;
+}
+function scrollElKey(el,counts){
+var base=el.id?"#"+el.id:(typeof el.className==="string"&&el.className?el.className:el.tagName);
+counts[base]=(counts[base]||0)+1;
+return base+"|"+counts[base];
+}
+/* 內容錨點：記住使用者正在看的那一塊（玩家格／牌／供應區等）在畫面上的
+   位置；重繪後就算上方「上一位玩家行動」等區塊高度變了，也把捲動補回來，
+   讓正在看的內容停在原地，不往上或往下挪。 */
+var ANCHOR_SEL=".player,.devcard,.noble,.supply-pile,.act-btn,.logbox,.detail,.own-token,.bought-stack,.p-stack,.chat-box,.note-box,.statusbar,.last-action-bar,.center,.ownbar,.seat-row,.rank-row,details.rules,h3";
+function anchorKeyOf(app,el){
+var token=(typeof el.className==="string"&&el.className)?el.className.split(/\s+/)[0]:"";
+var list=token?app.querySelectorAll("."+token):app.querySelectorAll(el.tagName);
+for(var i=0;i<list.length;i++)if(list[i]===el)return{token:token,tag:el.tagName,idx:i};
+return null;
+}
+function captureAnchor(app,winY){
+if(winY<=4)return null;
+try{
+var bar=app.querySelector(".top-actions");
+var y=(bar?Math.max(0,bar.getBoundingClientRect().bottom):0)+6;
+if(y>window.innerHeight-40)y=window.innerHeight-40;
+var hit=document.elementFromPoint(Math.floor(window.innerWidth/2),y);
+if(!hit||!app.contains(hit))return null;
+var el=hit.closest?hit.closest(ANCHOR_SEL):null;
+if(!el||!app.contains(el))return null;
+var k=anchorKeyOf(app,el);
+if(!k)return null;
+k.top=el.getBoundingClientRect().top;
+return k;
+}catch(e){return null;}
+}
+function restoreAnchor(app,anchor){
+if(!anchor)return;
+try{
+var list=anchor.token?app.querySelectorAll("."+anchor.token):app.querySelectorAll(anchor.tag);
+var el=list[anchor.idx];
+if(!el)return;
+var delta=el.getBoundingClientRect().top-anchor.top;
+if(delta&&Math.abs(delta)<window.innerHeight)window.scrollBy(0,delta);
+}catch(e){}
+}
 function render(){
 document.documentElement.setAttribute("data-theme",currentTheme());
 var app=document.getElementById("app");
 var ae=document.activeElement,focusId=(ae&&ae.id&&(ae.tagName==="TEXTAREA"||ae.tagName==="INPUT"))?ae.id:null;
 var selS=focusId?ae.selectionStart:null,selE=focusId?ae.selectionEnd:null;
+var key=renderKey(),sameScreen=(key===lastRenderKey);
+var winX=window.scrollX||0,winY=window.scrollY||0;
+var savedScroll={},savedOpen=[],chatNearBottom=true,anchor=null;
+if(sameScreen){
+anchor=captureAnchor(app,winY);
+var counts={},sc=scrollableEls(app),i,el,k;
+for(i=0;i<sc.length;i++){el=sc[i];k=scrollElKey(el,counts);
+if(el.scrollTop||el.scrollLeft)savedScroll[k]=[el.scrollTop,el.scrollLeft];}
+var dets=app.querySelectorAll("details");
+for(i=0;i<dets.length;i++)savedOpen.push(!!dets[i].open);
+var oldChat=document.getElementById("chatList");
+if(oldChat)chatNearBottom=(oldChat.scrollHeight-oldChat.scrollTop-oldChat.clientHeight<48);
+}
 if(C.screen==="home")app.innerHTML=homeHTML()+toastHTML();
 else if(!C.view)app.innerHTML=topActionsHTML(null)+'<div class="card-panel"><h2>連線中…</h2><p class="hint">正在進入房間，請稍候。</p></div>'+toastHTML();
 else if(C.view.phase==="lobby")app.innerHTML=lobbyHTML(C.view)+toastHTML();
 else app.innerHTML=gameHTML(C.view)+toastHTML();
+lastRenderKey=key;
+if(sameScreen){
+var counts2={},sc2=scrollableEls(app),j,el2,k2;
+for(j=0;j<sc2.length;j++){el2=sc2[j];k2=scrollElKey(el2,counts2);
+if(savedScroll[k2]){el2.scrollTop=savedScroll[k2][0];el2.scrollLeft=savedScroll[k2][1];}}
+var dets2=app.querySelectorAll("details");
+for(j=0;j<dets2.length&&j<savedOpen.length;j++)dets2[j].open=savedOpen[j];
+}
 var chatList=document.getElementById("chatList");
 if(chatList&&C.view){
 var roomKey=(C.view.code||"")+"|"+(C.view.solo?"solo":"room");
 var chatCount=(C.view.chat||[]).length;
-if(C.chatRoom!==roomKey){C.chatRoom=roomKey;C.chatSeen=-1;}
-if(chatCount!==C.chatSeen){C.chatSeen=chatCount;chatList.scrollTop=chatList.scrollHeight;}
+if(C.chatRoom!==roomKey||!sameScreen){C.chatRoom=roomKey;C.chatSeen=chatCount;chatList.scrollTop=chatList.scrollHeight;}
+else if(chatCount!==C.chatSeen){var grew=chatCount>C.chatSeen;C.chatSeen=chatCount;
+if(grew&&chatNearBottom)chatList.scrollTop=chatList.scrollHeight;}
 }
-if(focusId){var el=document.getElementById(focusId);
-if(el){el.focus();try{el.setSelectionRange(selS,selE);}catch(e){}}}
+if(focusId){var el3=document.getElementById(focusId);
+if(el3){try{el3.focus({preventScroll:true});}catch(e){el3.focus();}
+try{el3.setSelectionRange(selS,selE);}catch(e){}}}
+if(sameScreen){window.scrollTo(winX,winY);restoreAnchor(app,anchor);}
+else window.scrollTo(0,0);
 }
 function errHTML(){return C.error?'<div class="err">'+esc(C.error)+'</div>':"";}
 function homeHTML(){
@@ -1887,6 +1921,7 @@ var html=topActionsHTML(v)+'<div class="statusbar"><div class="roundbox"><div>�
 +ownBarHTML(v)
 +noteHTML()
 +chatHTML(v)
++rulesHTML()
 +confirmHTML()
 +(v.phase==="over"?overHTML(v):"");
 return html;
@@ -1940,20 +1975,21 @@ return html+'</div>';
 function nobleSceneSVG(nb){
 var palettes=[["#5b2a3a","#8c3a4a","#2e1a24"],["#24304f","#3a4a73","#141c30"],["#3d2c1a","#6e4f2a","#241a10"],["#2a4038","#3f6154","#16241f"],["#46305e","#65487f","#281a38"]];
 var pal=palettes[(nb.id-1)%palettes.length],hat=nb.id%3;
-var hatSVG=hat===0?'<path d="M95,34 a17,13 0 0 1 34,0 Z" fill="#1c1410"/><rect x="89" y="32" width="46" height="5" rx="2.5" fill="#1c1410"/>'
-:hat===1?'<path d="M97,38 q15,-20 30,0 l-4,-16 q-11,-8 -22,0 Z" fill="#e8dcc0"/>'
-:'<circle cx="112" cy="24" r="8" fill="#1c1410"/>';
-return '<svg viewBox="0 0 160 120" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">'
-+'<rect width="160" height="120" fill="'+pal[0]+'"/>'
-+'<path d="M96,120 V34 a30,30 0 0 1 60,0 V120 Z" fill="'+pal[1]+'" opacity=".75"/>'
-+'<path d="M104,120 V42 a22,22 0 0 1 44,0 V120 Z" fill="#e8dcc0" opacity=".22"/>'
-+'<rect x="0" y="0" width="54" height="120" fill="'+pal[2]+'" opacity=".55"/>'
+var hatSVG=hat===0?'<path d="M62,34 a17,13 0 0 1 34,0 Z" fill="#1c1410"/><rect x="56" y="32" width="46" height="5" rx="2.5" fill="#1c1410"/>'
+:hat===1?'<path d="M64,38 q15,-20 30,0 l-4,-16 q-11,-8 -22,0 Z" fill="#e8dcc0"/>'
+:'<circle cx="79" cy="24" r="8" fill="#1c1410"/>';
+return '<svg viewBox="40 0 78 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
++'<rect x="40" width="78" height="120" fill="'+pal[0]+'"/>'
++'<path d="M50,120 V38 a29,29 0 0 1 58,0 V120 Z" fill="'+pal[1]+'" opacity=".8"/>'
++'<path d="M57,120 V44 a22,22 0 0 1 44,0 V120 Z" fill="#e8dcc0" opacity=".22"/>'
++'<rect x="40" y="0" width="7" height="120" fill="'+pal[2]+'" opacity=".55"/>'
++'<rect x="111" y="0" width="7" height="120" fill="'+pal[2]+'" opacity=".55"/>'
 +hatSVG
-+'<ellipse cx="112" cy="52" rx="15" ry="18" fill="#d9a97e"/>'
-+'<path d="M97,48 q15,-14 30,0 q-3,-16 -15,-16 q-12,0 -15,16Z" fill="#2e1f16"/>'
-+'<path d="M79,120 q4,-34 33,-36 q29,2 33,36 Z" fill="'+pal[2]+'"/>'
-+'<path d="M99,86 l13,14 13,-14 l-5,20 h-16 Z" fill="#f3ecd9"/>'
-+'<circle cx="112" cy="104" r="4.5" fill="#d4af37" stroke="#ffe9a8" stroke-width="1.4"/></svg>';
++'<ellipse cx="79" cy="52" rx="15" ry="18" fill="#d9a97e"/>'
++'<path d="M64,48 q15,-14 30,0 q-3,-16 -15,-16 q-12,0 -15,16Z" fill="#2e1f16"/>'
++'<path d="M46,120 q4,-34 33,-36 q29,2 33,36 Z" fill="'+pal[2]+'"/>'
++'<path d="M66,86 l13,14 13,-14 l-5,20 h-16 Z" fill="#f3ecd9"/>'
++'<circle cx="79" cy="104" r="4.5" fill="#d4af37" stroke="#ffe9a8" stroke-width="1.4"/></svg>';
 }
 function centerHTML(v){
 var html='<h3>貴族（達成發展牌顏色數量，+3 分）</h3><div class="nobles">';
@@ -1970,9 +2006,9 @@ return '<span class="req-row"><span class="req-badge'+(met?" met":"")+'" style="
 }).join("");
 var reqText=Object.keys(nb.req).map(function(c){return COLOR_NAME[c]+nb.req[c];}).join("、");
 return '<button type="button" class="noble'+(pickable?" pickable":"")+'" onclick="'+(pickable?"uiPickNoble("+i+")":"uiNobleInfo("+i+")")+'" aria-label="貴族 3分，需求'+reqText+'，點看效果">'
-+'<span class="card-scene">'+nobleSceneSVG(nb)+'</span><span class="noble-shade"></span>'
-+'<span class="pts">3</span><span class="req-stack'+(Object.keys(nb.req).length>2?" req3":"")+'">'+req+'</span>'
-+'<span class="noble-tag">貴族</span></button>';
++'<span class="noble-info"><span class="pts-row"><span class="pts">3</span><span class="noble-tag">貴族</span></span>'
++'<span class="req-stack">'+req+'</span></span>'
++'<span class="noble-portrait"><span class="card-scene">'+nobleSceneSVG(nb)+'</span></span></button>';
 }).join("")+'</div>';
 for(var tier=2;tier>=0;tier--){
 html+='<h3>'+(tier+1)+' 級發展牌</h3><div class="tier-row">';
@@ -2066,7 +2102,7 @@ C.chatDraft="";
 sendAction({a:"chat",text:text});
 render();
 var el2=document.getElementById("chatInput");
-if(el2)el2.focus();
+if(el2){try{el2.focus({preventScroll:true});}catch(e){el2.focus();}}
 }
 function noteHTML(){
 return '<div class="note-box note-wrap"><label for="noteInput">私人筆記（只有自己看得到，下一局自動清除）</label>'
@@ -2163,8 +2199,9 @@ var req=Object.keys(nb.req).map(function(c){
 var pal=GEM_PAL[c];
 return '<span class="req-dot" style="background:'+pal.badge+';color:'+pal.badgeText+'" title="'+COLOR_NAME[c]+'需 '+nb.req[c]+' 張">'+nb.req[c]+'</span>';
 }).join("");
-return '<div class="noble-mini" role="img" aria-label="已迎貴族 3分"><span class="card-scene">'+nobleSceneSVG(nb)+'</span>'
-+'<span class="pts">3</span><span class="req-line">'+req+'</span></div>';
+return '<div class="noble-mini" role="img" aria-label="已迎貴族 3分">'
++'<span class="noble-info"><span class="pts">3</span><span class="req-line">'+req+'</span></span>'
++'<span class="noble-portrait"><span class="card-scene">'+nobleSceneSVG(nb)+'</span></span></div>';
 }).join("")+'</div></div>';
 }
 html+='</div>';
@@ -2311,91 +2348,6 @@ applyTheme(e.newValue,false);render();}
 });
 startHeartbeat();
 render();
-</script>
-<style>
-.full-rules-bottom{box-sizing:border-box;width:100%;max-width:100%;clear:both;margin:16px auto 24px;padding:0 14px 14px;background:#fff;color:#111;border:2px solid #111;border-radius:12px;overflow-wrap:anywhere;word-break:break-word}
-.full-rules-bottom summary{cursor:pointer;font-weight:700;font-size:1.05rem;padding:14px 2px;color:#111;background:#fff}
-.full-rules-bottom h3{margin:14px 0 6px;color:inherit}
-.full-rules-bottom p,.full-rules-bottom li{line-height:1.7;color:inherit}
-.full-rules-bottom ul{margin:6px 0;padding-left:1.4em}
-.full-rules-bottom table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:8px 0}
-.full-rules-bottom th,.full-rules-bottom td{border:1px solid currentColor;padding:6px 8px;text-align:left;vertical-align:top}
-html[data-theme="dark"] .full-rules-bottom{background:#000;color:#fff;border-color:#fff}
-html[data-theme="dark"] .full-rules-bottom summary{background:#000;color:#fff}
-@media(max-width:640px){.full-rules-bottom{margin:12px auto 18px;padding:0 10px 12px;border-radius:8px}}
-</style>
-<details class="full-rules-bottom"><summary>完整規則（點開／收合）</summary>
-<h3>璀璨寶石（2～4 人）</h3>
-<p><b>目標：</b>購入發展牌累積威望分數，先達到 15 分者觸發最後一輪；該輪人人回合數相同後結算，最高分獲勝。同分時發展牌較少者勝，再同分並列。</p>
-<h3>設置</h3><ul>
-<li>寶石籌碼（白鑽／藍寶／翡翠／紅寶／黑瑪瑙）依人數每色：2 人 4 枚、3 人 5 枚、4 人 7 枚；黃金 5 枚（萬用）。</li>
-<li>發展牌分三級，每級翻開 4 張；貴族牌翻開「人數＋1」張，每張 3 分。起始玩家隨機，大家起始無籌碼。</li></ul>
-<h3>回合四選一</h3><ul>
-<li>① 拿 3 枚不同顏色的寶石（不含黃金；供應不足 3 種時拿所有可拿的不同色）。</li>
-<li>② 拿 2 枚同色寶石（該色供應至少 4 枚才可）。</li>
-<li>③ 保留 1 張發展牌（翻開的或任一級牌堆頂）並拿 1 枚黃金（黃金拿完仍可保留；最多同時保留 3 張、不可丟棄，保留牌只有自己看得到）。</li>
-<li>④ 購入 1 張翻開或自己保留的發展牌。</li></ul>
-<h3>購入、減免與上限</h3><ul>
-<li>已買的發展牌提供對應顏色的永久減免，可累計、甚至免費購入；不足部分用寶石籌碼支付，黃金可代替任一色。付出的籌碼回到供應區；買走或保留翻開牌後立刻補牌。</li>
-<li>回合結束時籌碼（含黃金）最多 10 枚，超過要自己選退回哪些。</li></ul>
-<h3>貴族來訪</h3>
-<p>回合結束時，已買發展牌的顏色數量達成貴族條件（看發展牌張數，不是籌碼）即可獲得該貴族 +3 分；每回合最多 1 張、不可拒絕，同時符合多張時選 1 張。</p>
-<p><b>網頁版牌庫組成（假設）：</b>發展牌共 90 張（一級 40、二級 30、三級 20），每色獎勵平均分配：一級多為 0 分低成本、二級 1～3 分、三級 3～5 分高成本。貴族共 10 張，條件為 4＋4 或 3＋3＋3 的發展牌顏色組合。</p>
-<p><b>連線與機器人：</b>朋友輸入房間碼或打開邀請連結即可加入，免帳號。切到背景不會被踢出，回來自動同步；暫離玩家由機器人託管，同名重加入可接回座位；房主離線時最早加入的在線真人自動接手。機器人難度簡單／中等／困難／專家、速度慢／中／快在單人或準備室設定，全真人對局不顯示難度；私人筆記下一局自動清除。</p>
-</details>
-<!-- scroll-preserve-v1: 玩家列/手牌列等捲動位置在重繪後保留，不跳回原位 -->
-<script>
-(function(){
-  if(window.__scrollPreserveV1)return;window.__scrollPreserveV1=1;
-  var store={};
-  function keyOf(el){
-    var base=(el.id?('#'+el.id):'')+'|'+(typeof el.className==='string'?el.className:'');
-    if(!el.id&&!el.className)return null;
-    var all=document.querySelectorAll(el.tagName.toLowerCase()+(el.id?'#'+CSS.escape(el.id):''));
-    var idx=0;for(var i=0;i<all.length;i++){if(all[i]===el){idx=i;break;}}
-    // 同 class 多個元素時用出現順序區分
-    if(!el.id&&el.className){
-      var same=document.getElementsByClassName(el.className.split(' ')[0]);
-      var n=0;for(var j=0;j<same.length;j++){if(same[j]===el){n=j;break;}}
-      return base+'|'+n;
-    }
-    return base+'|'+idx;
-  }
-  function excluded(el){
-    var s=((el.id||'')+' '+(typeof el.className==='string'?el.className:'')).toLowerCase();
-    return /chat|log|message|note|textarea/.test(s)||el.tagName==='TEXTAREA'||el.tagName==='INPUT';
-  }
-  document.addEventListener('scroll',function(e){
-    var el=e.target;
-    if(!el||el===document||el===window||!el.tagName||excluded(el))return;
-    if(el.scrollLeft||el.scrollTop){
-      var k=keyOf(el);if(k)store[k]={l:el.scrollLeft,t:el.scrollTop};
-    }
-  },true);
-  function restore(){
-    if(!Object.keys(store).length)return;
-    var els=document.querySelectorAll('body *');
-    for(var i=0;i<els.length;i++){
-      var el=els[i];
-      if(excluded(el))continue;
-      if(el.scrollWidth<=el.clientWidth&&el.scrollHeight<=el.clientHeight)continue;
-      var k=keyOf(el);if(!k||!store[k])continue;
-      if(Math.abs(el.scrollLeft-store[k].l)>1)el.scrollLeft=store[k].l;
-      if(Math.abs(el.scrollTop-store[k].t)>1)el.scrollTop=store[k].t;
-    }
-  }
-  var pending=false;
-  function schedule(){
-    if(pending)return;pending=true;
-    requestAnimationFrame(function(){pending=false;restore();});
-  }
-  function start(){
-    if(!document.body)return;
-    new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
-  else start();
-})();
 </script>
 </body>
 </html>
