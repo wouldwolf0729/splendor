@@ -2267,5 +2267,36 @@ applyTheme(e.newValue,false);render();}
 startHeartbeat();
 render();
 </script>
+<style>
+.full-rules-bottom{box-sizing:border-box;width:100%;max-width:100%;clear:both;margin:16px auto 24px;padding:0 14px 14px;background:#fff;color:#111;border:2px solid #111;border-radius:12px;overflow-wrap:anywhere;word-break:break-word}
+.full-rules-bottom summary{cursor:pointer;font-weight:700;font-size:1.05rem;padding:14px 2px;color:#111;background:#fff}
+.full-rules-bottom h3{margin:14px 0 6px;color:inherit}
+.full-rules-bottom p,.full-rules-bottom li{line-height:1.7;color:inherit}
+.full-rules-bottom ul{margin:6px 0;padding-left:1.4em}
+.full-rules-bottom table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:8px 0}
+.full-rules-bottom th,.full-rules-bottom td{border:1px solid currentColor;padding:6px 8px;text-align:left;vertical-align:top}
+html[data-theme="dark"] .full-rules-bottom{background:#000;color:#fff;border-color:#fff}
+html[data-theme="dark"] .full-rules-bottom summary{background:#000;color:#fff}
+@media(max-width:640px){.full-rules-bottom{margin:12px auto 18px;padding:0 10px 12px;border-radius:8px}}
+</style>
+<details class="full-rules-bottom"><summary>完整規則（點開／收合）</summary>
+<h3>璀璨寶石（2～4 人）</h3>
+<p><b>目標：</b>購入發展牌累積威望分數，先達到 15 分者觸發最後一輪；該輪人人回合數相同後結算，最高分獲勝。同分時發展牌較少者勝，再同分並列。</p>
+<h3>設置</h3><ul>
+<li>寶石籌碼（白鑽／藍寶／翡翠／紅寶／黑瑪瑙）依人數每色：2 人 4 枚、3 人 5 枚、4 人 7 枚；黃金 5 枚（萬用）。</li>
+<li>發展牌分三級，每級翻開 4 張；貴族牌翻開「人數＋1」張，每張 3 分。起始玩家隨機，大家起始無籌碼。</li></ul>
+<h3>回合四選一</h3><ul>
+<li>① 拿 3 枚不同顏色的寶石（不含黃金；供應不足 3 種時拿所有可拿的不同色）。</li>
+<li>② 拿 2 枚同色寶石（該色供應至少 4 枚才可）。</li>
+<li>③ 保留 1 張發展牌（翻開的或任一級牌堆頂）並拿 1 枚黃金（黃金拿完仍可保留；最多同時保留 3 張、不可丟棄，保留牌只有自己看得到）。</li>
+<li>④ 購入 1 張翻開或自己保留的發展牌。</li></ul>
+<h3>購入、減免與上限</h3><ul>
+<li>已買的發展牌提供對應顏色的永久減免，可累計、甚至免費購入；不足部分用寶石籌碼支付，黃金可代替任一色。付出的籌碼回到供應區；買走或保留翻開牌後立刻補牌。</li>
+<li>回合結束時籌碼（含黃金）最多 10 枚，超過要自己選退回哪些。</li></ul>
+<h3>貴族來訪</h3>
+<p>回合結束時，已買發展牌的顏色數量達成貴族條件（看發展牌張數，不是籌碼）即可獲得該貴族 +3 分；每回合最多 1 張、不可拒絕，同時符合多張時選 1 張。</p>
+<p><b>網頁版牌庫組成（假設）：</b>發展牌共 90 張（一級 40、二級 30、三級 20），每色獎勵平均分配：一級多為 0 分低成本、二級 1～3 分、三級 3～5 分高成本。貴族共 10 張，條件為 4＋4 或 3＋3＋3 的發展牌顏色組合。</p>
+<p><b>連線與機器人：</b>朋友輸入房間碼或打開邀請連結即可加入，免帳號。切到背景不會被踢出，回來自動同步；暫離玩家由機器人託管，同名重加入可接回座位；房主離線時最早加入的在線真人自動接手。機器人難度簡單／中等／困難／專家、速度慢／中／快在單人或準備室設定，全真人對局不顯示難度；私人筆記下一局自動清除。</p>
+</details>
 </body>
 </html>
