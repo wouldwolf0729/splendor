@@ -504,6 +504,130 @@ img,svg{max-width:100%}
 :root[data-theme="light"] .chat-msg .chat-time,:root[data-theme="light"] .chat-empty{color:#444444}
 :root[data-theme="light"] .chat-row input{background:#ffffff;color:#141414;border-color:#8a6d00}
 :root[data-theme="light"] .chat-row input::placeholder{color:#555555}
+
+/* ===== 手機直式：縮小版電腦牌桌（左玩家／中央牌桌／右行動／底部自己的寶石） ===== */
+@media (max-width:820px) and (orientation:portrait){
+.wrap{padding:4px 4px 22px}
+.top-actions{padding:6px 2px 7px;margin-bottom:8px}
+.top-actions button{min-height:26px;padding:3px 9px;font-size:.78rem}
+.statusbar{flex-wrap:nowrap;margin-bottom:8px;border-radius:14px}
+.statusbar .roundbox{padding:6px 9px;font-size:.78rem}
+.statusbar .roundbox .n{font-size:1.25rem}
+.statusbar .main{padding:7px 10px}
+.statusbar .phase{font-size:1rem}
+.statusbar .hint{font-size:.72rem}
+.statusbar .desc{font-size:.78rem;line-height:1.4}
+.mini-copy{min-height:22px;padding:1px 8px;font-size:.72rem}
+.last-action-bar{padding:7px 11px;margin-bottom:8px;border-radius:14px}
+.last-action-bar .la-label{font-size:.78rem;padding:2px 9px}
+.last-action-bar .la-text{font-size:.88rem}
+.table-grid{grid-template-columns:clamp(72px,20vw,140px) minmax(0,1fr) clamp(68px,18.5vw,140px);gap:5px}
+/* 左：窄玩家列 */
+.players{display:flex;flex-direction:column;flex-wrap:nowrap;gap:7px}
+.player{flex:none;min-width:0;padding:7px 6px;border-radius:13px}
+.player .top{flex-direction:column;align-items:stretch;gap:4px}
+.player .avatar{width:26px;height:26px;flex-basis:26px;font-size:.85rem;border-width:1.5px;align-self:flex-start}
+.player .score-pill{justify-content:center;text-align:center;white-space:nowrap;font-size:.68rem;line-height:1.3;padding:3px 4px;border-radius:11px}
+.player .name-line{font-size:.82rem;margin-top:4px}
+.player .name-tag{font-size:.66rem}
+.player .status-line{display:block;font-size:.66rem;line-height:1.4}
+.player .status-line>span{white-space:normal}
+.player .mini{gap:3px;margin-top:5px}
+.mini-item{font-size:.62rem;padding:0 3px 0 0;gap:1px}
+.mini-item .token-coin svg{width:12px;height:12px}
+.p-bought{gap:3px;margin-top:6px}
+.p-stack-head{font-size:.62rem;gap:1px}
+.p-stack-head svg{width:10px;height:10px}
+.p-empty{height:22px}
+.p-pile .bought-strip{height:16px;margin-top:-5px;border-radius:5px}
+.p-pile .bought-strip:first-child{margin-top:0}
+.p-pile .bought-strip:last-child{height:24px}
+.p-pile.many .bought-strip{height:14px;margin-top:-4px}
+.p-pile.many .bought-strip:first-child{margin-top:0}
+.p-pile.many .bought-strip:last-child{height:21px}
+.p-pile.lots .bought-strip{height:12px;margin-top:-3px}
+.p-pile.lots .bought-strip:first-child{margin-top:0}
+.p-pile.lots .bought-strip:last-child{height:19px}
+.p-pile .bought-strip .pts{font-size:.62rem}
+.p-pile .bought-strip .bonus-gem svg{width:10px}
+.p-pile .bought-strip .strip-tier{display:none}
+/* 中：貴族／發展牌／供應區 */
+.center{padding:6px 5px;border-radius:14px}
+.center h3{font-size:.78rem;margin:8px 0 5px}
+.center h3:first-child{margin-top:0}
+.nobles{gap:5px}
+.noble{width:calc(33.333% - 4px);min-width:0;border-radius:9px}
+.noble .pts{font-size:1.05rem;top:2px;left:6px}
+.noble .req-stack{left:4px;bottom:4px;gap:2px}
+.noble .req-badge{width:14px;height:14px;font-size:.68rem;border-width:1.5px;border-radius:5px}
+.noble .req-badge .cb-gem{right:-4px;bottom:-4px}
+.noble .req-badge .cb-gem svg{width:8px}
+.noble .req-prog{font-size:.6rem;padding:0 4px}
+.noble .noble-tag{display:none}
+.noble .req-stack.req3 .req-badge{width:12px;height:12px;font-size:.62rem}
+.noble .req-stack.req3 .req-prog{font-size:.56rem;padding:0 3px}
+.tier-row{grid-template-columns:27px repeat(4,minmax(0,1fr));gap:3.5px;margin-bottom:4px;align-items:start}
+.deckpile{font-size:.6rem;padding:3px 0;border-width:1.5px;border-radius:9px;line-height:1.3;overflow-wrap:anywhere;align-self:stretch;justify-content:center}
+.deckpile .dots{font-size:.55rem;letter-spacing:1px}
+.devcard{border-radius:8px;border-width:1.5px}
+.devcard .card-top{top:1px;left:4px;right:2px}
+.devcard .pts{font-size:.78rem}
+.devcard .bonus-gem{padding:1px}
+.devcard .bonus-gem svg{width:17px}
+.devcard .cost-stack{left:3px;bottom:3px;gap:2px}
+.cost-badge{width:12.5px;height:12.5px;font-size:.62rem;border-width:1.5px;line-height:1}
+.noble .req-badge,.count-badge{line-height:1}
+.cost-badge .cb-gem{right:-3px;bottom:-3px}
+.cost-badge .cb-gem svg{width:7px}
+.devcard.cost4 .cost-stack{gap:1px}
+.devcard.cost4 .cost-badge{width:10.5px;height:10.5px;font-size:.56rem}
+.cost-badge.free{height:17px;font-size:.66rem;padding:0 6px}
+.devcard .tier-tag{display:none}
+.devcard.empty{font-size:.68rem}
+.supply{gap:5px;flex-wrap:nowrap}
+.supply-pile{flex:1 1 0;min-width:0;padding:7px 1px 4px;border-radius:12px;gap:0}
+.supply-pile .token-coin svg{width:31px;height:31px}
+.supply-pile .tname{font-size:.68rem;margin-top:4px;line-height:1.2;white-space:nowrap}
+.count-badge{min-width:20px;height:20px;font-size:.75rem;top:-6px;right:-7px;border-width:1.5px;padding:0 4px}
+.center .hint{font-size:.72rem}
+/* 右：行動欄 */
+.actions{display:flex;flex-direction:column;flex-wrap:nowrap;gap:7px}
+.act-btn{flex:none;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:8px 4px;border-radius:16px;font-size:.82rem;line-height:1.3}
+.act-btn .ic{width:27px;height:27px;flex-basis:27px;border-radius:9px;font-size:.92rem}
+.act-btn small{display:none}
+.act-btn.confirm,.act-btn.cancel{padding:10px 4px;font-size:.88rem}
+.act-row{grid-template-columns:1fr;gap:7px}
+.detail{flex:none;font-size:.72rem;line-height:1.45;padding:8px;border-radius:12px}
+.logbox{flex:none;font-size:.7rem;line-height:1.5;padding:8px;max-height:170px;border-radius:12px}
+/* 底部：自己的寶石與已買牌 */
+.ownbar{margin-top:9px;padding:10px;border-radius:14px}
+.ownbar .own-head{font-size:.92rem;gap:5px 8px}
+.ownbar .pill{padding:2px 9px;font-size:.8rem}
+.own-tokens{gap:6px;flex-wrap:nowrap;margin-top:8px}
+.own-token{flex:1 1 0;min-width:0;padding:8px 1px 5px;border-radius:12px;gap:0}
+.own-token .token-coin svg{width:35px;height:35px}
+.own-token .tname{font-size:.74rem;margin-top:4px;line-height:1.2;white-space:nowrap}
+.own-token .bonus-line{font-size:.68rem}
+.own-token .discard-tag{font-size:.72rem}
+.reserved-row{gap:7px}
+.reserved-row .devcard{width:calc(33.333% - 5px);min-width:0}
+.bought-layout{gap:10px 14px}
+.bought-stacks{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;flex-basis:100%}
+.bought-head{font-size:.74rem;min-height:2em}
+.bought-head .sub{font-size:.68rem}
+.bought-strip{height:28px}
+.bought-strip:last-child{height:46px}
+.bought-pile.many .bought-strip{height:24px}
+.bought-pile.many .bought-strip:last-child{height:42px}
+.bought-pile.lots .bought-strip{height:20px}
+.bought-pile.lots .bought-strip:last-child{height:38px}
+.bought-strip .pts{font-size:1rem}
+.bought-strip .bonus-gem svg{width:17px}
+.bought-empty{height:46px;font-size:.7rem}
+.noble-mini{width:70px}
+.note-box{padding:10px 12px}
+.chat-box{padding:11px 12px}
+}
 </style>
 </head>
 <body>
@@ -521,7 +645,7 @@ var DIFFS=[{v:"easy",label:"簡單"},{v:"medium",label:"中等"},{v:"hard",label
 var DIFF_NAME={easy:"簡單",medium:"中等",hard:"困難",expert:"專家"};
 var SPEEDS=[{v:"xslow",label:"超慢"},{v:"slow",label:"慢"},{v:"medium",label:"中"},{v:"fast",label:"快"}];
 var SPEED_NAME={xslow:"超慢",slow:"慢",medium:"中",fast:"快"};
-var SPEED_FACTOR={xslow:6,slow:4,medium:2,fast:1};var SPEED_BASE_MS=750;
+var SPEED_DELAY={xslow:6000,slow:4000,medium:2000,fast:1000};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function clampName(n){return String(n||"").trim().slice(0,12);}
 function makeCode(){var ch="ABCDEFGHJKMNPQRSTUVWXYZ23456789",s="";for(var i=0;i<5;i++)s+=ch[Math.floor(Math.random()*ch.length)];return s;}
@@ -607,7 +731,7 @@ var defs=[[["w",4],["b",4]],[["b",4],["g",4]],[["g",4],["r",4]],[["r",4],["k",4]
 [["w",3],["b",3],["g",3]],[["b",3],["g",3],["r",3]],[["g",3],["r",3],["k",3]],[["r",3],["k",3],["w",3]],[["k",3],["w",3],["b",3]]];
 return shuffle(defs.map(function(d,i){var req={};d.forEach(function(x){req[x[0]]=x[1];});return{id:i+1,pts:3,req:req};}));
 }
-var C={screen:"home",isHost:false,solo:false,code:"",peer:null,conn:null,view:null,error:"",busy:false,confirm:null,
+var C={screen:"home",isHost:false,solo:false,code:"",peer:null,conn:null,view:null,error:"",joinError:"",busy:false,busyKind:"",confirm:null,theme:(document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light"),
 form:{name:"",joinCode:"",soloTotal:4,soloDiff:"medium",soloSpeed:"medium"},boughtOpen:null,
 sel:{mode:null,colors:[],card:null,discard:{}},
 toast:"",note:"",noteGameId:null,chatDraft:"",chatSeen:-1,chatRoom:"",myName:"",snapshot:null,snapshotGen:0,migrating:false,
@@ -709,7 +833,7 @@ if(msg.a==="settings"&&seat===H.hostSeat&&H.phase==="lobby"){
 if(msg.total)H.settings.total=Math.max(2,Math.min(4,Math.max(+msg.total,humanCount())));
 if(typeof msg.botFill==="boolean")H.settings.botFill=msg.botFill;
 if(msg.diff&&DIFF_NAME[msg.diff])H.settings.diff=msg.diff;
-if(msg.speed&&SPEED_FACTOR[msg.speed])H.settings.speed=msg.speed;
+if(msg.speed&&SPEED_DELAY[msg.speed])H.settings.speed=msg.speed;
 resetReady();logEvent("房主更新設定："+H.settings.total+" 人、機器人補位"+(H.settings.botFill?"開":"關")+"、難度"+DIFF_NAME[H.settings.diff]+"、機器人速度"+SPEED_NAME[H.settings.speed]+"。全員需重新準備。");
 checkCountdown();broadcast();return;
 }
@@ -871,7 +995,7 @@ if(!H||H.test||H.phase!=="playing"||botTimerPending)return;
 var s=H.seats[H.turn];
 if(!s||!isBotControlled(s))return;
 botTimerPending=true;
-var delay=SPEED_BASE_MS*(SPEED_FACTOR[H.settings.speed]||2);
+var delay=SPEED_DELAY[H.settings.speed]||2000;
 var id=setTimeout(function(){
 botTimerPending=false;
 if(!H||H.phase!=="playing")return;
@@ -1107,6 +1231,9 @@ C.migrationTimers=[];
 }
 function goHome(msg){
 var wasCode=C.code;
+var keepSettings=(C.view&&C.view.settings)||(H&&H.settings);
+if(keepSettings){if(DIFF_NAME[keepSettings.diff])C.form.soloDiff=keepSettings.diff;
+if(SPEED_DELAY[keepSettings.speed])C.form.soloSpeed=keepSettings.speed;}
 try{
 if(C.isHost&&H&&!H.solo)Object.keys(conns).forEach(function(k){
 try{conns[k].conn.send({t:"host-leaving"});}catch(e){}
@@ -1116,7 +1243,7 @@ else if(C.conn&&C.conn.open)C.conn.send({t:"leave"});
 C.intentionalLeave=true;C.migrating=false;C.connectToken++;C.pendingFail=null;
 clearMigrationTimers();
 stopHostTimers();cleanupPeer();H=null;conns={};C.view=null;C.screen="home";C.isHost=false;
-C.solo=false;C.busy=false;C.confirm=null;C.boughtOpen=null;C.note="";C.noteGameId=null;
+C.solo=false;C.busy=false;C.busyKind="";C.joinError="";C.confirm=null;C.boughtOpen=null;C.note="";C.noteGameId=null;
 C.snapshot=null;C.info="";C.toast="";C.chatDraft="";C.chatSeen=-1;C.chatRoom="";resetSel();
 if(wasCode&&wasCode!=="SOLO")C.form.joinCode=wasCode;
 if(msg)C.error=msg;
@@ -1126,7 +1253,7 @@ function createRoom(){
 var name=clampName(C.form.name);
 if(!name){C.error="請先輸入你的名字。";render();return;}
 if(typeof Peer==="undefined"){C.error="連線元件載入失敗，請檢查網路後重新整理。";render();return;}
-cleanupPeer();C.busy=true;C.error="";C.intentionalLeave=false;C.migrating=false;
+cleanupPeer();C.busy=true;C.busyKind="create";C.error="";C.joinError="";C.intentionalLeave=false;C.migrating=false;
 C.myName=name;C.note="";C.noteGameId=null;C.snapshot=null;C.chatDraft="";C.chatSeen=-1;C.chatRoom="";render();
 tryOpenHostPeer(name,makeCode(),0);
 }
@@ -1134,20 +1261,22 @@ function tryOpenHostPeer(name,code,attempt){
 var peer=new Peer(PEER_PREFIX+code.toLowerCase());C.peer=peer;
 var opened=false;
 var timer=setTimeout(function(){
-if(C.peer===peer&&!opened){C.busy=false;C.error="建立房間逾時，請檢查網路後再試一次。";cleanupPeer();render();}
+if(C.peer===peer&&!opened){C.busy=false;C.busyKind="";C.error="建立房間逾時，請檢查網路後再試一次。";cleanupPeer();render();}
 },15000);
 peer.on("open",function(){
 if(C.peer!==peer)return;
 opened=true;clearTimeout(timer);
-C.busy=false;C.isHost=true;C.solo=false;C.code=code;C.screen="room";
-hostInit(code,false,name);broadcast();
+C.busy=false;C.busyKind="";C.isHost=true;C.solo=false;C.code=code;C.screen="room";
+hostInit(code,false,name);
+H.settings.diff=C.form.soloDiff;H.settings.speed=C.form.soloSpeed;
+broadcast();
 });
 peer.on("connection",function(conn){if(C.peer===peer&&H)hostOnConnection(conn);});
 peer.on("disconnected",function(){try{if(C.peer===peer)peer.reconnect();}catch(e){}});
 peer.on("error",function(err){
 if(C.peer!==peer)return;
 if(err&&err.type==="unavailable-id"&&attempt<5&&!opened){clearTimeout(timer);try{peer.destroy();}catch(e){}tryOpenHostPeer(name,makeCode(),attempt+1);return;}
-if(!H&&!opened){clearTimeout(timer);C.busy=false;C.error="建立房間失敗，請檢查網路後再試一次。";render();}
+if(!H&&!opened){clearTimeout(timer);C.busy=false;C.busyKind="";C.error="建立房間失敗，請檢查網路後再試一次。";render();}
 else try{peer.reconnect();}catch(e){}
 });
 }
@@ -1237,15 +1366,15 @@ broadcast();
 function joinRoom(){
 var name=clampName(C.form.name);
 var code=String(C.form.joinCode||"").trim().toUpperCase();
-if(!name){C.error="請先輸入你的名字。";render();return;}
-if(code.length<4){C.error="請輸入房間碼。";render();return;}
-if(typeof Peer==="undefined"){C.error="連線元件載入失敗，請檢查網路後重新整理。";render();return;}
-C.busy=true;C.error="";C.intentionalLeave=false;C.migrating=false;
+if(!name){C.joinError="請先輸入你的名字，再加入房間。";C.error="";render();return;}
+if(code.length<4){C.joinError="請輸入房間碼，再加入房間。";C.error="";render();return;}
+if(typeof Peer==="undefined"){C.joinError="連線元件載入失敗，請檢查網路後重新整理。";C.error="";render();return;}
+C.busy=true;C.busyKind="join";C.error="";C.joinError="";C.intentionalLeave=false;C.migrating=false;
 C.myName=name;C.code=code;C.note="";C.noteGameId=null;C.snapshot=null;C.view=null;C.chatDraft="";C.chatSeen=-1;C.chatRoom="";
 render();
 attemptGuestConnect([PEER_PREFIX+code.toLowerCase()],Date.now()+12000,false,function(){
-C.busy=false;
-C.error="連不到房間 "+code+"，請確認房間碼正確、房主頁面還開著。";
+C.busy=false;C.busyKind="";
+C.joinError="找不到房間 "+code+"，請確認房間碼正確、房主頁面還開著，再試一次。";C.error="";
 cleanupPeer();render();
 });
 }
@@ -1285,7 +1414,7 @@ conn.on("data",function(d){
 if(!d||!alive())return;
 if(d.t==="joined"){
 joined=true;settled=true;clearTimeout(timer);C.pendingFail=null;
-C.conn=conn;C.busy=false;C.isHost=false;C.solo=false;C.screen="room";
+C.conn=conn;C.busy=false;C.busyKind="";C.joinError="";C.isHost=false;C.solo=false;C.screen="room";
 if(isMigration&&C.migrating){
 C.migrating=false;clearMigrationTimers();
 showToast("已重新連線，遊戲繼續",3200);
@@ -1306,7 +1435,7 @@ else if(d.t==="reject"){
 if(isMigration)failAttempt();
 else{
 settled=true;clearTimeout(timer);C.pendingFail=null;C.connectToken++;
-C.busy=false;C.error=d.msg;C.screen="home";cleanupPeer();render();
+C.busy=false;C.busyKind="";C.joinError=d.msg;C.error="";C.screen="home";cleanupPeer();render();
 }
 }
 else if(d.t==="error"){C.error=d.msg;render();}
@@ -1410,7 +1539,7 @@ C.migrationTimers.push(tid);
 function startSolo(){
 var name=clampName(C.form.name)||"你";
 cleanupPeer();
-C.error="";C.isHost=true;C.solo=true;C.code="SOLO";C.screen="room";C.boughtOpen=null;resetSel();
+C.error="";C.joinError="";C.busyKind="";C.isHost=true;C.solo=true;C.code="SOLO";C.screen="room";C.boughtOpen=null;resetSel();
 C.intentionalLeave=false;C.migrating=false;C.myName=name;C.note="";C.noteGameId=null;C.snapshot=null;C.chatDraft="";C.chatSeen=-1;C.chatRoom="";
 hostInit("SOLO",true,name);
 H.settings.total=C.form.soloTotal;H.settings.botFill=true;H.settings.diff=C.form.soloDiff;H.settings.speed=C.form.soloSpeed;
@@ -1451,9 +1580,10 @@ var code=(C.view&&C.view.code)||C.code;
 if(!code||code==="SOLO")return;
 copyText("https://wouldwolf0729.github.io/splendor/?room="+encodeURIComponent(code)+"&theme="+currentTheme(),"邀請連結已複製，朋友打開會自動帶入房間碼");
 }
-function currentTheme(){return document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";}
+function currentTheme(){return C.theme==="dark"?"dark":"light";}
 function applyTheme(t,save){
 t=(t==="dark")?"dark":"light";
+C.theme=t;
 document.documentElement.setAttribute("data-theme",t);
 if(save){try{localStorage.setItem("bg-theme",t);localStorage.setItem("board-games-theme",t);}catch(e){}}
 }
@@ -1498,10 +1628,11 @@ return '<details class="rules card-panel"><summary>遊戲規則（2–4 人）</
 +'<li><b>貴族來訪</b>：回合結束時，已買發展牌的顏色數量達成貴族條件（看發展牌張數，不是籌碼）即可獲得該貴族 +3 分；每回合最多 1 張、不可拒絕，同時符合多張時選 1 張。</li>'
 +'<li><b>網頁版牌庫組成</b>：發展牌共 90 張（一級 40、二級 30、三級 20），每色獎勵平均分配：一級多為 0 分低成本、二級 1–3 分、三級 3–5 分高成本。貴族共 10 張，條件為 4＋4 或 3＋3＋3 的發展牌顏色組合。</li>'
 +'<li><b>連線</b>：朋友輸入房間碼或打開邀請連結即可加入，免帳號。切到背景處理其他事不會被踢出，回來會自動同步最新畫面；暫離玩家由機器人託管，用同名重新加入可接回座位。房主離線時，最早加入的在線真人會自動接手房主，遊戲繼續，不用重新加入。</li>'
-+'<li><b>機器人</b>：難度簡單／中等／困難／專家，速度超慢／慢／中（預設）／快，在單人或準備室設定；全真人對局不顯示機器人難度。私人筆記只給自己看，下一局開始會自動清除。</li>'
++'<li><b>機器人</b>：難度簡單／中等／困難／專家，速度超慢／慢／中／快（預設中），在單人或準備室設定；全真人對局不顯示機器人難度。私人筆記只給自己看，下一局開始會自動清除。</li>'
 +'</ul></details>';
 }
 function render(){
+document.documentElement.setAttribute("data-theme",currentTheme());
 var app=document.getElementById("app");
 var ae=document.activeElement,focusId=(ae&&ae.id&&(ae.tagName==="TEXTAREA"||ae.tagName==="INPUT"))?ae.id:null;
 var selS=focusId?ae.selectionStart:null,selE=focusId?ae.selectionEnd:null;
@@ -1537,7 +1668,9 @@ return '<div class="room-spacer"></div><div class="top-actions">'+themeBtnHTML()
 +'<div class="card-panel"><h2>加入房間</h2>'
 +'<div class="field"><label for="joinNameInput">你的名字</label><input id="joinNameInput" maxlength="12" placeholder="例如：小明" value="'+esc(C.form.name)+'" oninput="C.form.name=this.value"></div>'
 +'<div class="field"><label for="codeInput">房間碼</label><input id="codeInput" maxlength="8" placeholder="輸入房主給的房間碼" value="'+esc(C.form.joinCode)+'" oninput="C.form.joinCode=this.value" style="text-transform:uppercase"></div>'
-+'<button class="btn gold home-btn" '+(C.busy?"disabled":"")+' onclick="joinRoom()">加入房間</button>'
++((C.busy&&C.busyKind==="join")?'<div class="err" role="status" style="background:#fff8dc;color:#3a2a05;border-color:#d4af37">連線中…正在尋找房間，請稍候，不要關閉頁面。</div>':"")
++(C.joinError?'<div class="err" role="alert">'+esc(C.joinError)+'</div>':"")
++'<button class="btn gold home-btn" '+(C.busy?"disabled":"")+' onclick="joinRoom()">'+((C.busy&&C.busyKind==="join")?"連線中…":"加入房間")+'</button>'
 +'<p class="hint">暫離了？用同一個名字和房間碼重新加入，就能接回自己的座位。</p></div>'
 +'</div>'+rulesHTML();
 }
