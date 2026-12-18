@@ -631,6 +631,23 @@ img,svg{max-width:100%}
 .note-box{padding:10px 12px}
 .chat-box{padding:11px 12px}
 }
+/* 貴族牌修正（2026-12-18 使用者截圖）：分數3不被需求徽章擋、0/3進度牌不蓋人物 */
+.noble .pts{top:6px;left:10px;font-size:clamp(18px,13cqw,26px)}
+.noble .req-stack{left:7px;bottom:7px;gap:3px}
+.noble .req-row{gap:4px}
+.noble .req-badge{width:clamp(17px,12.5cqw,22px);height:clamp(17px,12.5cqw,22px);font-size:clamp(10px,7.5cqw,13px)}
+.noble .req-prog{font-size:.68rem;padding:0 5px;line-height:1.35}
+.noble .req-stack.req3{gap:2px}
+.noble .req-stack.req3 .req-badge{width:clamp(16px,11.5cqw,20px);height:clamp(16px,11.5cqw,20px);font-size:clamp(10px,7cqw,12px)}
+.noble .req-stack.req3 .req-prog{font-size:.64rem;padding:0 5px}
+@media (max-width:820px) and (orientation:portrait){
+.noble .pts{top:2px;left:6px;font-size:1.05rem}
+.noble .req-stack{left:4px;bottom:4px;gap:2px}
+.noble .req-badge{width:14px;height:14px;font-size:.68rem}
+.noble .req-prog{font-size:.58rem;padding:0 4px}
+.noble .req-stack.req3 .req-badge{width:12px;height:12px;font-size:.62rem}
+.noble .req-stack.req3 .req-prog{font-size:.54rem;padding:0 3px}
+}
 </style>
 </head>
 <body>
@@ -1895,20 +1912,20 @@ return html+'</div>';
 function nobleSceneSVG(nb){
 var palettes=[["#5b2a3a","#8c3a4a","#2e1a24"],["#24304f","#3a4a73","#141c30"],["#3d2c1a","#6e4f2a","#241a10"],["#2a4038","#3f6154","#16241f"],["#46305e","#65487f","#281a38"]];
 var pal=palettes[(nb.id-1)%palettes.length],hat=nb.id%3;
-var hatSVG=hat===0?'<path d="M62,34 a17,13 0 0 1 34,0 Z" fill="#1c1410"/><rect x="56" y="32" width="46" height="5" rx="2.5" fill="#1c1410"/>'
-:hat===1?'<path d="M64,38 q15,-20 30,0 l-4,-16 q-11,-8 -22,0 Z" fill="#e8dcc0"/>'
-:'<circle cx="79" cy="24" r="8" fill="#1c1410"/>';
+var hatSVG=hat===0?'<path d="M95,34 a17,13 0 0 1 34,0 Z" fill="#1c1410"/><rect x="89" y="32" width="46" height="5" rx="2.5" fill="#1c1410"/>'
+:hat===1?'<path d="M97,38 q15,-20 30,0 l-4,-16 q-11,-8 -22,0 Z" fill="#e8dcc0"/>'
+:'<circle cx="112" cy="24" r="8" fill="#1c1410"/>';
 return '<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
 +'<rect width="160" height="120" fill="'+pal[0]+'"/>'
 +'<path d="M96,120 V34 a30,30 0 0 1 60,0 V120 Z" fill="'+pal[1]+'" opacity=".75"/>'
 +'<path d="M104,120 V42 a22,22 0 0 1 44,0 V120 Z" fill="#e8dcc0" opacity=".22"/>'
-+'<rect x="0" y="0" width="34" height="120" fill="'+pal[2]+'" opacity=".55"/>'
++'<rect x="0" y="0" width="54" height="120" fill="'+pal[2]+'" opacity=".55"/>'
 +hatSVG
-+'<ellipse cx="79" cy="52" rx="15" ry="18" fill="#d9a97e"/>'
-+'<path d="M64,48 q15,-14 30,0 q-3,-16 -15,-16 q-12,0 -15,16Z" fill="#2e1f16"/>'
-+'<path d="M46,120 q4,-34 33,-36 q29,2 33,36 Z" fill="'+pal[2]+'"/>'
-+'<path d="M66,86 l13,14 13,-14 l-5,20 h-16 Z" fill="#f3ecd9"/>'
-+'<circle cx="79" cy="104" r="4.5" fill="#d4af37" stroke="#ffe9a8" stroke-width="1.4"/></svg>';
++'<ellipse cx="112" cy="52" rx="15" ry="18" fill="#d9a97e"/>'
++'<path d="M97,48 q15,-14 30,0 q-3,-16 -15,-16 q-12,0 -15,16Z" fill="#2e1f16"/>'
++'<path d="M79,120 q4,-34 33,-36 q29,2 33,36 Z" fill="'+pal[2]+'"/>'
++'<path d="M99,86 l13,14 13,-14 l-5,20 h-16 Z" fill="#f3ecd9"/>'
++'<circle cx="112" cy="104" r="4.5" fill="#d4af37" stroke="#ffe9a8" stroke-width="1.4"/></svg>';
 }
 function centerHTML(v){
 var html='<h3>貴族（達成發展牌顏色數量，+3 分）</h3><div class="nobles">';
